@@ -54,7 +54,7 @@ git clone https://github.com/auto-web/autoweb.git /opt/autoweb
 ## 6. Configuration
 
 ```bash
-cp -r /opt/autoweb/robot/data-exemple /opt/autoweb/robot/data
+cp -r /opt/autoweb/robot/data-example /opt/autoweb/robot/data
 editor /opt/autoweb/robot/data/config.yml
 ```
 
