@@ -16,23 +16,23 @@ ansible_mysql_password: "ansiblepw"
 # Settings for admin web interface
 #
 
-# Mot de passe MySQL pour l'interface utilisateur
+# MySQL password of the web interface
 autoweb_mysql_password: "autowebpw"
 
-# Login du compte "super admin" pour MySQL et l'interface utilisateur
-# (lettres minuscules et chiffres, 32 caractères maximum)
+# Login of the "super admin" account for MySQL and the web interface
+# (lowercase letters and digits, 32 characters max)
 admin_login: "admin"
 
-# Mot de passe du compte "super admin" pour MySQL et l'interface utilisateur.
-# Laisser vide et le passer à l'installation pour ne pas le stocker sur le disque :
+# Password of the "super admin" account for MySQL and the web interface.
+# Leave it empty and give it at install time, so that it is not stored on the disk:
 #   ansible-playbook install.yml -e admin_password='...'
 admin_password: ""
 
 # Captcha public key
 captcha_pubkey: ""
 
-# Durée de conservation des tâches terminées (done, failed) de la table des tâches, en jours, depuis leur
-# création. Les tâches à faire ou en cours ne sont jamais supprimées. 0 : conserver toutes les tâches.
+# Retention of the finished jobs (done, failed) of the jobs table, in days since their creation.
+# The jobs to do or running are never deleted. 0: all the jobs are kept.
 jobs_retention_days: 90
 
 #
@@ -51,10 +51,10 @@ sendmailwrapper_mysql_password: "sendmailwrapperpw"
 # such as chroot path or base path.
 #
 
-# Chemin d'accès à la racine de la jail des utilisateurs, par exemple /data/chroot
+# Path of the root of the users jail, for example /data/chroot
 chroot_path: "/data/chroot"
 
-# Point de montage où sont configurés les quotas, par exemple /data
+# Mount point where the quotas are set up, for example /data
 fs: "/data"
 
 #
@@ -75,23 +75,23 @@ quotas_default: 1024
 # Configure domain, IP, and hostname
 #
 
-# Domaine principal sous lequel les comptes seront créés, par exemple autoweb.example.com
+# Main domain under which the accounts are created, for example autoweb.example.com
 domain_users: "autoweb.example.com"
 
-# Nom d'hôte de la machine
+# Host name of the machine
 domain_hostname: "autoweb.vps.example.com"
 
-# Adresse IPv4 de la machine
+# IPv4 address of the machine
 server_ipv4: "xx.xx.xx.xx"
 
-# Adresse IPv6 de la machine (facultatif, peut être vide mais doit être déclaré)
+# IPv6 address of the machine (optional: may be empty, but must be declared)
 server_ipv6: ""
 
-# Port SSH/SFTP des utilisateurs (sshd dédié et chrooté : /etc/ssh/sftp.conf, service sftp).
-# ATTENTION : le port 22 doit être libre. Le SSH d'administration du serveur (service ssh,
-# /etc/ssh/sshd_config) doit alors écouter sur un autre port AVANT l'installation, sinon le service
-# sftp ne démarre pas. Pour garder le SSH d'administration sur le 22, choisir un autre port ici (par
-# exemple 22000). Ce port est indiqué aux utilisateurs dans les e-mails et la FAQ de l'interface.
+# SSH/SFTP port of the users (dedicated and chrooted sshd: /etc/ssh/sftp.conf, service sftp).
+# WARNING: with 22, port 22 must be free. The admin SSH of the server (service ssh,
+# /etc/ssh/sshd_config) must then listen on another port BEFORE the installation, otherwise the sftp
+# service does not start. To keep the admin SSH on port 22, choose another port here (for
+# example 22000). This port is shown to the users in the e-mails and the FAQ of the interface.
 sftp_port: 22
 
 #
@@ -100,7 +100,7 @@ sftp_port: 22
 # Configure admin contact information.
 #
 
-# Admin Email (contact de sendmail-wrapper, et e-mail du premier admin de l'interface)
+# Admin Email (contact of sendmail-wrapper, and e-mail of the first admin of the interface)
 admin_email: ""
 
 #
