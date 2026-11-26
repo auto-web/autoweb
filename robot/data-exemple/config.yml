@@ -31,6 +31,10 @@ admin_password: ""
 # Captcha public key
 captcha_pubkey: ""
 
+# Durée de conservation des tâches terminées (done, failed) de la table des tâches, en jours, depuis leur
+# création. Les tâches à faire ou en cours ne sont jamais supprimées. 0 : conserver toutes les tâches.
+jobs_retention_days: 90
+
 #
 # ---- Mail Quota ----
 #

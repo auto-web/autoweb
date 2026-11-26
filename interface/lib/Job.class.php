@@ -64,6 +64,33 @@ class Job {
     }
 
     /**
+     * Deletes the finished jobs (done or failed) created more than $days days ago. The jobs to do or running are
+     * never deleted. Run by the robot (robot/robot.php) on each start.
+     *
+     * @param int $days Retention, in days (jobs_retention_days of config.yml); 0 or less keeps all the jobs
+     * @return int|false Number of deleted jobs, false on a database error
+     */
+    public static function deleteOldJobs($days) {
+        if ($days <= 0) {
+            return 0;
+        }
+
+        $pdo = connect();
+
+        $sql = 'DELETE FROM autoweb_jobs WHERE status IN ("done", "failed")
+                AND timestamp < NOW() - INTERVAL :days DAY';
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue('days', (int) $days, PDO::PARAM_INT);
+
+        try {
+            $stmt->execute();
+            return $stmt->rowCount();
+        } catch (Exception $e) {
+            return false;
+        }
+    }
+
+    /**
      * Adds a job to do, to be run by the robot (cron, every minute).
      *
      * @param string $op   Operation (see doJob() in robot/robot.php)

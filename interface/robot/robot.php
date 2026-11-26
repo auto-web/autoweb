@@ -6,6 +6,9 @@ require_once __DIR__ . '/../lib/Config.class.php';
 require_once __DIR__ . '/../lib/Job.class.php';
 require_once __DIR__ . '/../lib/User.class.php';
 
+// Finished jobs older than jobs_retention_days (config.yml) are deleted
+Job::deleteOldJobs(Config::getValue('jobs_retention_days'));
+
 $jobs = Job::getJobs(['status' => 'todo']);
 
 foreach ($jobs as $job) {

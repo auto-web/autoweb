@@ -22,6 +22,7 @@ class Config {
             'quotas_default' => $quotas_default,
             'quotas_root'    => $quotas_root,
             'sftp_port'      => $sftp_port ?? 22,
+            'jobs_retention_days' => $jobs_retention_days ?? 90,
             ];
         }
     }

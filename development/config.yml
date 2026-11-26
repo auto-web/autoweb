@@ -13,6 +13,8 @@ admin_login: "admin"
 # Given by development/incus.sh: -e admin_password=admin
 admin_password: ""
 captcha_pubkey: ""
+# Finished jobs kept 90 days (0: all kept)
+jobs_retention_days: 90
 
 # ---- Mail Quota ----
 sendmailwrapper_mysql_password: "sendmailwrapperpw"
