@@ -46,14 +46,58 @@
     mode: 0644
   notify: Restart bind9
 
-- name: "Copy pri.autoweb"
+# The zone of domain_users is dynamic: certbot adds its _acme-challenge records (RFC 2136), that named writes to
+# pri.autoweb.jnl, then to pri.autoweb. Overwriting pri.autoweb next to this journal makes named refuse the zone
+# ("journal out of sync"). So the template is rendered to pri.autoweb.template (serial 0), to know when it
+# changes, and only then copied to the zone, frozen meanwhile.
+- name: "Copy pri.autoweb template"
   template:
     src: "templates/dns/pri.zone.autoweb.j2"
-    dest: "/var/lib/bind/zones.autoweb/pri.autoweb"
+    dest: "/etc/bind/zones.autoweb/pri.autoweb.template"
     owner: root
-    group: bind
-    mode: 0664
-  notify: Restart bind9
+    group: root
+    mode: 0644
+  register: autoweb_zone_template
+
+- name: "Check pri.autoweb"
+  stat:
+    path: "/var/lib/bind/zones.autoweb/pri.autoweb"
+  register: autoweb_zone
+
+- name: "Update pri.autoweb"
+  when: autoweb_zone_template.changed or not autoweb_zone.stat.exists
+  block:
+    # Journal written into pri.autoweb, no update until thaw. Fails when named is stopped or the zone is not
+    # loaded (e.g. journal out of sync): the journal is then removed anyway.
+    - name: "Freeze the zone {{ configs.domain_users }}"
+      command:
+        cmd: "rndc freeze {{ configs.domain_users }}"
+      failed_when: false
+      changed_when: false
+
+    - name: "Remove the journal of the zone"
+      file:
+        path: "/var/lib/bind/zones.autoweb/pri.autoweb.jnl"
+        state: absent
+
+    - name: "Copy pri.autoweb"
+      template:
+        src: "templates/dns/pri.zone.autoweb.j2"
+        dest: "/var/lib/bind/zones.autoweb/pri.autoweb"
+        owner: root
+        group: bind
+        mode: 0664
+      vars:
+        # Greater than the serials of the former template (2018090101) and of the dynamic updates
+        autoweb_zone_serial: "{{ '%Y%m%d%H' | strftime }}"
+      notify: Restart bind9
+
+    # Zone loaded again from pri.autoweb, updates allowed. Fails when it was not frozen: the restart loads it.
+    - name: "Thaw the zone {{ configs.domain_users }}"
+      command:
+        cmd: "rndc thaw {{ configs.domain_users }}"
+      failed_when: false
+      changed_when: false
 
 - name: "Mkdir /etc/bind/zones.autoweb/master.fragments"
   file:

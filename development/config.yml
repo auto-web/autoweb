@@ -32,7 +32,8 @@ quotas_default: 1024
 # ---- Domain, IP, and Server options ----
 # *.localhost resolves to 127.0.0.1 in the browsers; same domain as DOMAIN in development/incus.sh
 domain_users: "autoweb.localhost"
-domain_hostname: "dev.autoweb.localhost"
+# Outside of domain_users, as on a server: inside, bind refuses the zone (NS without A record)
+domain_hostname: "autoweb-dev.localhost"
 server_ipv4: "127.0.0.1"
 server_ipv6: ""
 # Not 22, left to the admin SSH of the machine
