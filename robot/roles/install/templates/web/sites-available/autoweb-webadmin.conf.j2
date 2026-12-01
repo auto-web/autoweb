@@ -23,7 +23,7 @@
 	</Directory>
 
 	# Internal files are never served: code, templates, dependencies, robot, SQL and project files
-	<FilesMatch "^(composer\.(json|lock)|config\.php|phinx\.php|.*\.(sql|md|twig)|\..*)$">
+	<FilesMatch "^(composer\.(json|lock)|config\.php|phinx\.php|.*\.(sql|md|twig|ini)|\..*)$">
 		Require all denied
 	</FilesMatch>
 
@@ -32,6 +32,10 @@
 	</Directory>
 
 	<Directory /opt/autoweb/interface/lib>
+		Require all denied
+	</Directory>
+
+	<Directory /opt/autoweb/interface/locale>
 		Require all denied
 	</Directory>
 

@@ -1,8 +1,8 @@
 <?php
 require_once 'vendor/autoload.php';
 
-$loader = new \Twig\Loader\FilesystemLoader('templates');
-$twig = new \Twig\Environment($loader);
+require_once __DIR__ . '/lib/I18n.php';
+$twig = twig_environment();
 
 require_once 'lib/User.class.php';
 require_once __DIR__ . '/lib/Config.class.php';
@@ -19,7 +19,7 @@ if (count($admin) == 1) {
 } else {
     header('WWW-Authenticate: Basic realm="AutoWeb"');
     header('HTTP/1.0 401 Unauthorized');
-    echo 'Access denied';
+    echo _('Access denied');
     exit();
 }
 
@@ -54,12 +54,12 @@ function retry_create_users($user_ids) {
     }
 
     if (!$jobs_data) {
-        return ['type' => 'warning', 'message' => 'Aucune création à relancer : déjà en cours, ou compte déjà créé.'];
+        return ['type' => 'warning', 'message' => _('No creation to start again: already running, or account already created.')];
     }
     if (!Job::addJob('create_users', json_encode($jobs_data))) {
-        return ['type' => 'danger', 'message' => 'L\'opération a rencontré une erreur.'];
+        return ['type' => 'danger', 'message' => _('The operation failed.')];
     }
-    return ['type' => 'success', 'message' => sprintf('Création relancée pour %d compte(s)...', count($jobs_data))];
+    return ['type' => 'success', 'message' => sprintf(_('Creation started again for %d account(s)...'), count($jobs_data))];
 }
 
 $messages = [];
@@ -69,9 +69,9 @@ if (isset($_POST['action'])) {
 
     if ($action == 'repare_all') {
         if (Job::addJob('repare_all', '')) {
-            $messages[] = ['type' => 'success', 'message' => 'Tâche de réparation lancée...'];
+            $messages[] = ['type' => 'success', 'message' => _('Repair job started...')];
         } else {
-            $messages[] = ['type' => 'danger', 'message' => 'L\'opération a rencontré une erreur.'];
+            $messages[] = ['type' => 'danger', 'message' => _('The operation failed.')];
         }
         //echo "repare_all";
     }
@@ -87,27 +87,27 @@ if (isset($_POST['action'])) {
 
         if ($action == 'repare') {
             if (Job::addJob('repare', json_encode([['user_id' => $_POST['user_id']]]))) {
-                $messages[] = ['type' => 'success', 'message' => 'Reconstruction en cours...'];
+                $messages[] = ['type' => 'success', 'message' => _('Rebuilding...')];
             } else {
-                $messages[] = ['type' => 'danger', 'message' => 'L\'opération a rencontré une erreur.'];
+                $messages[] = ['type' => 'danger', 'message' => _('The operation failed.')];
             }
             //echo "repare";
             //echo "user_id: " . $_POST['user_id'];
 
         } elseif ($action == 'deactivate') {
             if (Job::addJob('deactivate', json_encode([['user_id' => $_POST['user_id']]]))) {
-                $messages[] = ['type' => 'success', 'message' => 'Désactivation en cours...'];
+                $messages[] = ['type' => 'success', 'message' => _('Disabling...')];
             } else {
-                $messages[] = ['type' => 'danger', 'message' => 'L\'opération a rencontré une erreur.'];
+                $messages[] = ['type' => 'danger', 'message' => _('The operation failed.')];
             }
             //echo "deactivate";
             //echo "user_id: " . $_POST['user_id'];
 
         } elseif ($action == 'reactivate') {
             if (Job::addJob('reactivate', json_encode([['user_id' => $_POST['user_id']]]))) {
-                $messages[] = ['type' => 'success', 'message' => 'Réactivation en cours...'];
+                $messages[] = ['type' => 'success', 'message' => _('Reactivating...')];
             } else {
-                $messages[] = ['type' => 'danger', 'message' => 'L\'opération a rencontré une erreur.'];
+                $messages[] = ['type' => 'danger', 'message' => _('The operation failed.')];
             }
             //echo "reactivate";
             //echo "user_id: " . $_POST['user_id'];

@@ -62,6 +62,8 @@ The `robot/data/` directory is not versioned. Ansible restricts it to `root` (07
 
 The users connect with SSH/SFTP to a dedicated, chrooted sshd (service `sftp`) on `sftp_port` (22 by default). With 22, the admin SSH of the server (service `ssh`, `/etc/ssh/sshd_config`) must listen on another port **before** the installation, otherwise the installation stops: port 22 must be free. To keep the admin SSH on port 22, choose another `sftp_port` (for example 2222). This port is shown to the users in the emails and the FAQ.
 
+The web interface, its FAQ and the e-mails are in English, or in the `interface_language` of the configuration: `fr` for French (English when missing). The texts are translated with gettext; see [DEVELOPMENT.md](DEVELOPMENT.md) to add a language.
+
 The first admin of the web interface is created with `admin_login` (lowercase letters and digits, 32 characters max) and `admin_email`. Leave `admin_password` empty: this password is given at install time (step 7), so it is not stored on disk.
 
 ## 7. Installation

@@ -12,7 +12,7 @@
                     type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#serverStatsCollapse">
-                        État du serveur
+                        {{ 'Server status'|trans }}
                 </button>
             </h2>
             <div
@@ -30,15 +30,15 @@
 
 <div class="row mt-4">
     <div class="col-sm-6">
-        <h3 class="m-2">Utilisateurs</h3>
+        <h3 class="m-2">{{ 'Users'|trans }}</h3>
     </div>
     <div class="col-sm-6">
-        <a href="newuser.php" class="btn btn-primary float-end m-2">Créer un compte</a>
-        <a href="export.php" class="btn btn-primary float-end m-2">Exporter (sauf admins et inactifs)</a>
-        <form action="#" method="post"><input type="hidden" name="action" value="repare_all"><input class="btn btn-primary float-end m-2" type="submit" value="Réparer tous les comptes"></form>
+        <a href="newuser.php" class="btn btn-primary float-end m-2">{{ 'Create an account'|trans }}</a>
+        <a href="export.php" class="btn btn-primary float-end m-2">{{ 'Export (except admins and inactive accounts)'|trans }}</a>
+        <form action="#" method="post"><input type="hidden" name="action" value="repare_all"><input class="btn btn-primary float-end m-2" type="submit" value="{{ 'Repair all the accounts'|trans }}"></form>
         {% set pending_count = users|filter(user => user.status == 'pending')|length %}
         {% if pending_count > 0 %}
-            <form action="#" method="post"><input type="hidden" name="action" value="create_retry_all"><input class="btn btn-warning float-end m-2" type="submit" value="Relancer les créations en attente ({{ pending_count }})"></form>
+            <form action="#" method="post"><input type="hidden" name="action" value="create_retry_all"><input class="btn btn-warning float-end m-2" type="submit" value="{{ 'Start the pending creations again (%d)'|trans|format(pending_count) }}"></form>
         {% endif %}
     </div>
 </div>
@@ -46,31 +46,31 @@
 {# Filters, sort and columns: done in the browser by autoweb.usersTable (js/main.js) #}
 <div class="users-toolbar row g-2 align-items-center m-1">
     <div class="col-md-4">
-        <input type="search" class="form-control" id="users-search" placeholder="Rechercher (nom, e-mail, login, description...)" aria-label="Rechercher">
+        <input type="search" class="form-control" id="users-search" placeholder="{{ 'Search (name, e-mail, login, description...)'|trans }}" aria-label="{{ 'Search'|trans }}">
     </div>
     <div class="col-auto">
-        <select class="form-select" id="users-status" aria-label="Statut">
-            <option value="active" selected>Actifs</option>
-            <option value="inactive">Inactifs</option>
-            <option value="pending">En création</option>
-            <option value="">Tous les statuts</option>
+        <select class="form-select" id="users-status" aria-label="{{ 'Status'|trans }}">
+            <option value="active" selected>{{ 'Active accounts'|trans }}</option>
+            <option value="inactive">{{ 'Inactive accounts'|trans }}</option>
+            <option value="pending">{{ 'Accounts being created'|trans }}</option>
+            <option value="">{{ 'All the statuses'|trans }}</option>
         </select>
     </div>
     <div class="col-auto">
-        <select class="form-select" id="users-php" aria-label="Version PHP">
-            <option value="" selected>Toutes les versions PHP</option>
+        <select class="form-select" id="users-php" aria-label="{{ 'PHP version'|trans }}">
+            <option value="" selected>{{ 'All the PHP versions'|trans }}</option>
         </select>
     </div>
     <div class="col-auto">
         <div class="form-check">
             <input class="form-check-input" type="checkbox" id="users-quota-exceeded">
-            <label class="form-check-label" for="users-quota-exceeded">Quota dépassé</label>
+            <label class="form-check-label" for="users-quota-exceeded">{{ 'Quota exceeded'|trans }}</label>
         </div>
     </div>
     <div class="col-auto">
         <div class="dropdown">
             <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
-                Colonnes
+                {{ 'Columns'|trans }}
             </button>
             <ul class="dropdown-menu" id="users-columns"></ul>
         </div>
@@ -82,25 +82,25 @@
 
 {# Horizontal scroll when the shown columns are wider than the page: hint, and shadow on the side
     of the hidden columns (autoweb.usersTable.updateScroll in js/main.js) #}
-<p class="text-muted small text-end m-1 d-none" id="users-scroll-hint">Faites défiler le tableau horizontalement pour voir toutes les colonnes et les boutons.</p>
+<p class="text-muted small text-end m-1 d-none" id="users-scroll-hint">{{ 'Scroll the table horizontally to see all the columns and buttons.'|trans }}</p>
 <div class="users-table-scroll" id="users-table-scroll">
 <div class="table-responsive">
 <table class="table admin-users-table" id="users-table">
     <thead>
         <tr>
             {# data-col: column key (shown/hidden), data-sort: sort type (text or number) #}
-            <th data-col="first-name" data-sort="text">Prénom</th>
-            <th data-col="last-name" data-sort="text">Nom</th>
-            <th data-col="description" data-sort="text">Description</th>
-            <th data-col="email" data-sort="text">Email</th>
-            <th data-col="username" data-sort="text">Login</th>
-            <th data-col="password">Mot de passe</th>
+            <th data-col="first-name" data-sort="text">{{ 'First name'|trans }}</th>
+            <th data-col="last-name" data-sort="text">{{ 'Last name'|trans }}</th>
+            <th data-col="description" data-sort="text">{{ 'Description'|trans }}</th>
+            <th data-col="email" data-sort="text">{{ 'Email'|trans }}</th>
+            <th data-col="username" data-sort="text">{{ 'Login'|trans }}</th>
+            <th data-col="password">{{ 'Password'|trans }}</th>
             <th data-col="php" data-sort="number">PHP</th>
-            <th data-col="quota" data-sort="number">Quota</th>
-            <th data-col="status" data-sort="text">Statut</th>
-            <th class="button-edit">Modifier</th>
-            <th class="button-fix">Réparer</th>
-            <th class="button-disable">Désactiver</th>
+            <th data-col="quota" data-sort="number">{{ 'Quota'|trans }}</th>
+            <th data-col="status" data-sort="text">{{ 'Status'|trans }}</th>
+            <th class="button-edit">{{ 'Edit'|trans }}</th>
+            <th class="button-fix">{{ 'Repair'|trans }}</th>
+            <th class="button-disable">{{ 'Disable'|trans }}</th>
         </tr>
     </thead>
     <tbody>
@@ -122,31 +122,31 @@
             <td data-col="quota" data-value="{{ user.quota.quota_limit is not null ? quota_percent|round(1) : -1 }}">
                 {% if user.quota.quota_limit is not null %}
                     <div class="d-flex align-items-center gap-1">
-                        <div class="progress quota-bar flex-grow-1" role="progressbar" aria-label="Quota" aria-valuemin="0" aria-valuemax="{{ user.quota.quota_limit }}" aria-valuenow="{{ quota_used }}" title="{{ quota_used }} / {{ user.quota.quota_limit }} Mo ({{ quota_percent|round }} %)">
+                        <div class="progress quota-bar flex-grow-1" role="progressbar" aria-label="{{ 'Quota'|trans }}" aria-valuemin="0" aria-valuemax="{{ user.quota.quota_limit }}" aria-valuenow="{{ quota_used }}" title="{{ '%s / %s MB (%s %%)'|trans|format(quota_used, user.quota.quota_limit, quota_percent|round) }}">
                             <div class="progress-bar {{ quota_percent >= 90 ? 'bg-danger' : 'bg-success' }}" style="width: {{ min(quota_percent, 100)|round }}%"></div>
                         </div>
-                        {% if quota_exceeded %}<span title="Quota dépassé">&#x26A0;<span class="visually-hidden">Quota dépassé</span></span>{% endif %}
+                        {% if quota_exceeded %}<span title="{{ 'Quota exceeded'|trans }}">&#x26A0;<span class="visually-hidden">{{ 'Quota exceeded'|trans }}</span></span>{% endif %}
                     </div>
                 {% else %}-{% endif %}
             </td>
             <td data-col="status">
-                {% if user.status == 'active' %}<span class="badge text-bg-success">Actif</span>
-                {% elseif user.status == 'pending' %}<span class="badge text-bg-warning" title="Pas encore créé sur le serveur : en attente du robot, ou à reprendre avec Relancer la création">En création</span>
-                {% else %}<span class="badge text-bg-secondary">Inactif</span>{% endif %}
+                {% if user.status == 'active' %}<span class="badge text-bg-success">{{ 'Active'|trans }}</span>
+                {% elseif user.status == 'pending' %}<span class="badge text-bg-warning" title="{{ 'Not created on the server yet: waiting for the robot, or to be started again with "Start the creation again"'|trans }}">{{ 'Being created'|trans }}</span>
+                {% else %}<span class="badge text-bg-secondary">{{ 'Inactive'|trans }}</span>{% endif %}
             </td>
             {% if user.status == 'active' %}
-                <td class="button-edit"><a href="user.php?user_id={{ user.id }}" class="btn btn-primary">Modifier</a></td>
-                <td class="button-fix"><form action="#" method="post"><input type="hidden" name="user_id" value="{{ user.id }}"><input type="hidden" name="action" value="repare"><input class="btn btn-primary" type="submit" value="Réparer"></form></td>
-                <td class="button-disable"><form action="#" method="post"><input type="hidden" name="user_id" value="{{ user.id }}"><input type="hidden" name="action" value="deactivate"><input class="btn btn-primary" type="submit" value="Désactiver"></form></td>
+                <td class="button-edit"><a href="user.php?user_id={{ user.id }}" class="btn btn-primary">{{ 'Edit'|trans }}</a></td>
+                <td class="button-fix"><form action="#" method="post"><input type="hidden" name="user_id" value="{{ user.id }}"><input type="hidden" name="action" value="repare"><input class="btn btn-primary" type="submit" value="{{ 'Repair'|trans }}"></form></td>
+                <td class="button-disable"><form action="#" method="post"><input type="hidden" name="user_id" value="{{ user.id }}"><input type="hidden" name="action" value="deactivate"><input class="btn btn-primary" type="submit" value="{{ 'Disable'|trans }}"></form></td>
             {% elseif user.status == 'pending' %}
                 {# Not created on the system yet: new create_users job #}
                 <td class="button-edit"></td>
-                <td class="button-fix"><form action="#" method="post"><input type="hidden" name="user_id" value="{{ user.id }}"><input type="hidden" name="action" value="create_retry"><input class="btn btn-warning" type="submit" value="Relancer la création"></form></td>
+                <td class="button-fix"><form action="#" method="post"><input type="hidden" name="user_id" value="{{ user.id }}"><input type="hidden" name="action" value="create_retry"><input class="btn btn-warning" type="submit" value="{{ 'Start the creation again'|trans }}"></form></td>
                 <td class="button-disable"></td>
             {% else %}
                 <td class="button-edit"></td>
                 <td class="button-fix"></td>
-                <td class="button-disable"><form action="#" method="post"><input type="hidden" name="user_id" value="{{ user.id }}"><input type="hidden" name="action" value="reactivate"><input class="btn btn-primary" type="submit" value="Réactiver"></form></td>
+                <td class="button-disable"><form action="#" method="post"><input type="hidden" name="user_id" value="{{ user.id }}"><input type="hidden" name="action" value="reactivate"><input class="btn btn-primary" type="submit" value="{{ 'Reactivate'|trans }}"></form></td>
             {% endif %}
         </tr>
     {% endfor %}
@@ -154,5 +154,5 @@
 </table>
 </div>
 </div>
-<p class="text-muted m-2 d-none" id="users-empty">Aucun compte ne correspond aux filtres.</p>
+<p class="text-muted m-2 d-none" id="users-empty">{{ 'No account matches the filters.'|trans }}</p>
 {% endblock %}

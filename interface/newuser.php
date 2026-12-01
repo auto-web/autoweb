@@ -3,8 +3,8 @@ require_once 'vendor/autoload.php';
 
 require_once __DIR__ . '/lib/Config.class.php';
 
-$loader = new \Twig\Loader\FilesystemLoader('templates');
-$twig = new \Twig\Environment($loader);
+require_once __DIR__ . '/lib/I18n.php';
+$twig = twig_environment();
 
 require_once 'lib/User.class.php';
 
@@ -20,7 +20,7 @@ if (count($admin) == 1) {
 } else {
     header('WWW-Authenticate: Basic realm="AutoWeb"');
     header('HTTP/1.0 401 Unauthorized');
-    echo 'Access denied';
+    echo _('Access denied');
     exit();
 }
 
@@ -50,33 +50,33 @@ function create_accounts($rows) {
         $user->quota->quota_limit = Config::getValue('quotas_default');
 
         if ($user->first_name === '' || $user->last_name === '') {
-            $errors[] = $label . ' : prénom ou nom manquant.';
+            $errors[] = sprintf(_('%s: first name or last name missing.'), $label);
             continue;
         }
         if (!filter_var($user->email, FILTER_VALIDATE_EMAIL)) {
-            $errors[] = $label . ' : e-mail invalide « ' . $user->email . ' ».';
+            $errors[] = sprintf(_('%s: invalid e-mail "%s".'), $label, $user->email);
             continue;
         }
         // Same connection: sees the accounts written before in this transaction, so no login nor e-mail twice
         try {
             $user->generate_user_info();
         } catch (Exception $e) {
-            $errors[] = $label . ' : ' . $e->getMessage();
+            $errors[] = sprintf(_('%s: %s'), $label, $e->getMessage());
             continue;
         }
         if (!User::insertUser($user)) {
-            $errors[] = $label . ' : enregistrement impossible (login ou e-mail déjà utilisé).';
+            $errors[] = sprintf(_('%s: cannot be saved (login or e-mail already used).'), $label);
             continue;
         }
         $jobs_data[] = ['user_id' => $user->id];
     }
 
     if (!$errors && !$jobs_data) {
-        $errors[] = 'Aucun compte à créer.';
+        $errors[] = _('No account to create.');
     }
     // Only the ids: the robot reads the accounts in the database
     if (!$errors && !Job::addJob('create_users', json_encode($jobs_data))) {
-        $errors[] = 'Le lancement de la tâche de création a rencontré un problème.';
+        $errors[] = _('The creation job could not be started.');
     }
 
     if ($errors) {
@@ -98,7 +98,7 @@ function accounts_messages($errors, $success) {
     if (!$errors) {
         return [['type' => 'success', 'message' => $success]];
     }
-    $messages = [['type' => 'danger', 'message' => 'Création refusée, aucun compte n\'a été créé. Corrigez puis recommencez :']];
+    $messages = [['type' => 'danger', 'message' => _('Creation refused, no account was created. Fix, then try again:')]];
     foreach ($errors as $error) {
         $messages[] = ['type' => 'danger', 'message' => $error];
     }
@@ -111,7 +111,7 @@ if (isset($_FILES['new_users_info'])) {
 
     $handle = fopen($_FILES['new_users_info']['tmp_name'], 'r');
     if (!$handle) {
-        echo 'Unable to open the file.\n';
+        echo _('Unable to open the file.');
     }
 
     // Removes header
@@ -120,7 +120,7 @@ if (isset($_FILES['new_users_info'])) {
     $required_headers = ['first_name', 'last_name', 'email', 'description'];
 
     if (empty($header_indexes)) {
-            echo 'Missing arguments in CSV (did you change the first row?)';
+            echo _('Missing arguments in CSV (did you change the first row?)');
         exit();
     }
 
@@ -128,7 +128,7 @@ if (isset($_FILES['new_users_info'])) {
     sort($keys);
     sort($required_headers);
     if ($required_headers !== $keys) {
-            echo 'Missing or extra arguments in CSV (did you change the first row?)';
+            echo _('Missing or extra arguments in CSV (did you change the first row?)');
         exit();
     }
 
@@ -145,16 +145,16 @@ if (isset($_FILES['new_users_info'])) {
         foreach ($required_headers as $header) {
             $row[$header] = $fields[$header_indexes[$header]] ?? '';
         }
-        $rows['Ligne ' . $line] = $row;
+        $rows[sprintf(_('Line %d'), $line)] = $row;
     }
 
     $messages = accounts_messages(create_accounts($rows),
-        sprintf('La tâche de création de %d compte(s) a été lancée...', count($rows)));
+        sprintf(_('The creation job of %d account(s) was started...'), count($rows)));
 }
 
 if (isset($_POST['first_name'])) {
-    $messages = accounts_messages(create_accounts(['Compte' => $_POST]),
-        'La tâche de création de l\'utilisateur a été lancée...');
+    $messages = accounts_messages(create_accounts([_('Account') => $_POST]),
+        _('The creation job of the account was started...'));
 }
 
 echo $twig->render('admin/newuser.twig', ['domain_name' => Config::getValue('domain_name'), 'messages' => $messages, 'is_admin' => $is_admin]);

@@ -3,8 +3,8 @@ require_once 'vendor/autoload.php';
 
 require_once __DIR__ . '/lib/Config.class.php';
 
-$loader = new \Twig\Loader\FilesystemLoader('templates');
-$twig = new \Twig\Environment($loader);
+require_once __DIR__ . '/lib/I18n.php';
+$twig = twig_environment();
 
 require_once 'lib/User.class.php';
 
@@ -20,7 +20,7 @@ if (count($admin) == 1) {
 } else {
     header('WWW-Authenticate: Basic realm="AutoWeb"');
     header('HTTP/1.0 401 Unauthorized');
-    echo 'Access denied';
+    echo _('Access denied');
     exit();
 }
 

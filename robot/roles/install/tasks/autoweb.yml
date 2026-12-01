@@ -150,6 +150,76 @@
       $quotas_root='{{ configs.fs }}';
       $sftp_port={{ configs.sftp_port | default(22) | int }};
       $jobs_retention_days={{ configs.jobs_retention_days | default(90) | int }};
+      $interface_language='{{ configs.interface_language | default('en') }}';
+
+# Translations (gettext): texts in English in the code, locale/<language>/LC_MESSAGES/autoweb.po compiled to
+# autoweb.mo, read with the system locale of the language (interface/lib/I18n.php)
+- name: "Check the translation of the interface_language of config.yml"
+  stat:
+    path: "/opt/autoweb/interface/locale/{{ configs.interface_language | default('en') }}/LC_MESSAGES/autoweb.po"
+  register: autoweb_language_po
+
+- name: "Check the interface_language of config.yml"
+  assert:
+    that:
+      - configs.interface_language | default('en') is match('^[a-z]{2}$')
+      - configs.interface_language | default('en') == 'en' or autoweb_language_po.stat.exists
+    fail_msg: >-
+      interface_language of data/config.yml: "{{ configs.interface_language | default('en') }}" is not a translated language
+      (en, or a language of interface/locale/)
+    quiet: true
+
+- name: "Install gettext (msgfmt) and the locales"
+  apt:
+    name:
+      - gettext
+      - locales
+    state: present
+
+# One system locale per translated language: AUTOWEB_LOCALES of interface/lib/I18n.php
+- name: "Generate the locales of the translations"
+  community.general.locale_gen:
+    name:
+      - en_US.UTF-8
+      - fr_FR.UTF-8
+    state: present
+
+- name: "Find the translations"
+  find:
+    paths: "/opt/autoweb/interface/locale"
+    patterns: "autoweb.po"
+    recurse: yes
+  register: autoweb_translations
+
+# All the languages, whatever the language of the server. Compiled next to the .mo, then copied: changed only when
+# the .mo changes. The fcgid processes keep the .mo in memory: Apache is restarted.
+- name: "Compile the translations"
+  command:
+    cmd: "msgfmt --check --output-file={{ item.path | dirname }}/autoweb.mo.new {{ item.path }}"
+  loop: "{{ autoweb_translations.files }}"
+  loop_control:
+    label: "{{ item.path }}"
+  changed_when: false
+
+- name: "Install the compiled translations"
+  copy:
+    src: "{{ item.path | dirname }}/autoweb.mo.new"
+    dest: "{{ item.path | dirname }}/autoweb.mo"
+    remote_src: yes
+    mode: 0644
+  loop: "{{ autoweb_translations.files }}"
+  loop_control:
+    label: "{{ item.path | dirname }}/autoweb.mo"
+  notify: Restart apache2
+
+- name: "Remove the temporary compiled translations"
+  file:
+    path: "{{ item.path | dirname }}/autoweb.mo.new"
+    state: absent
+  loop: "{{ autoweb_translations.files }}"
+  loop_control:
+    label: "{{ item.path | dirname }}/autoweb.mo.new"
+  changed_when: false
 
 # Database schema: Phinx migrations of interface/db/migrations (configuration in interface/phinx.php)
 # Exit code of "phinx status": 0 = up to date, 3 = pending migrations, other = error

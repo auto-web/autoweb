@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ language }}">
     <head>
         {% block head %}
             <meta charset="utf-8">
             <meta http-equiv="X-UA-Compatible" content="IE=edge">
-            <title>Serveur AutoWeb</title>
+            <title>{{ 'AutoWeb server'|trans }}</title>
             <meta name="viewport" content="width=device-width">
             <link href="/assets/bootstrap/css/bootstrap.min.css" type="text/css" rel="stylesheet"/>
             <link href="css/style.css" type="text/css" rel="stylesheet"/>
@@ -12,6 +12,15 @@
             <script src="/assets/jquery/jquery.min.js"></script>
             <script src="/assets/bootstrap/js/bootstrap.bundle.min.js"></script>
             <script type="text/javascript" src="js/main.js"></script>
+            {# Texts of js/main.js, translated here: %d is replaced by a number #}
+            <script type="text/javascript">
+                autoweb.i18n = {
+                    jobsOne: '{{ '%d pending job'|trans|e('js') }}',
+                    jobsMany: '{{ '%d pending jobs'|trans|e('js') }}',
+                    accountsOne: '{{ '%d / %d account'|trans|e('js') }}',
+                    accountsMany: '{{ '%d / %d accounts'|trans|e('js') }}'
+                };
+            </script>
         {% if is_admin %}
         <script type="text/javascript">
             autoweb.is_admin = true;
@@ -23,25 +32,25 @@
         <div id="content" class="container-fluid col-xl-9">
             <div class="intro">
                 <a href="index.php"><img src="img/logo-autoweb.svg"></a>
-                <p>Bonjour et bienvenue sur le serveur AutoWeb.</p>
+                <p>{{ 'Hello and welcome to the AutoWeb server.'|trans }}</p>
             </div>
 
             <div class="row">
                 <div class="col-lg-6 col-12 text-center">
-                    <h3>Outils Utilisateur</h3>
+                    <h3>{{ 'User tools'|trans }}</h3>
                         <div class="btn-group">
                         <a href="http://pma.{{ domain_name }}" class="btn btn-primary m-2 rounded">phpMyAdmin</a>
                         <!--<li><a href="password.php">Gestion du mot de passe (perte, changement...)</a></li>-->
-                        <a href="password.php" class="btn btn-primary m-2 rounded">Renvoi du mot de passe</a>
-                        <a href="faq.php" class="btn btn-primary m-2 rounded">Aide / FAQ</a>
+                        <a href="password.php" class="btn btn-primary m-2 rounded">{{ 'Password reminder'|trans }}</a>
+                        <a href="faq.php" class="btn btn-primary m-2 rounded">{{ 'Help / FAQ'|trans }}</a>
                     </div>
 
                 </div>
                 <div class="col-lg-6 col-12 text-center">
-                    <h3>Outils Administration</h3>
+                    <h3>{{ 'Administration tools'|trans }}</h3>
                     <div class="btn-group">
-                        <a href="user.php" class="btn btn-primary m-2 rounded">Outils Utilisateur</a>
-                        <a href="admin.php" class="btn btn-secondary m-2 rounded">Administration</a>
+                        <a href="user.php" class="btn btn-primary m-2 rounded">{{ 'User tools'|trans }}</a>
+                        <a href="admin.php" class="btn btn-secondary m-2 rounded">{{ 'Administration'|trans }}</a>
             <div id="jobs-notify"><div class="content"></div><div id="jobs-tooltip"></div></div>
                     </div>
                 </div>

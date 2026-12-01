@@ -5,6 +5,10 @@ require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../lib/Config.class.php';
 require_once __DIR__ . '/../lib/Job.class.php';
 require_once __DIR__ . '/../lib/User.class.php';
+require_once __DIR__ . '/../lib/I18n.php';
+
+// Language of the server for the e-mails (no visitor: language of config.yml)
+i18n_init();
 
 // Finished jobs older than jobs_retention_days (config.yml) are deleted
 Job::deleteOldJobs(Config::getValue('jobs_retention_days'));
@@ -392,8 +396,7 @@ function send_password($job) {
         $users[] = $user;
     }
 
-    $loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/../templates');
-    $twig = new \Twig\Environment($loader);
+    $twig = twig_environment();
 
     $return_var = 0;
     foreach ($users as $user) {
@@ -410,7 +413,7 @@ function send_password($job) {
             'sftp_port' => Config::getValue('sftp_port'),
             'user' => $user,
         ]);
-        $sent = mail($to, 'Votre mot de passe pour ' . $user->domain_name, $message, $headers);
+        $sent = mail($to, sprintf(_('Your password for %s'), $user->domain_name), $message, $headers);
         if (!$sent) {
             $return_var = 1; // An error occurred for one or more mails
         }
@@ -443,8 +446,7 @@ function change_password($job) {
         $users[] = $user;
     }
 
-    $loader = new \Twig\Loader\FilesystemLoader(__DIR__ . '/../templates');
-    $twig = new \Twig\Environment($loader);
+    $twig = twig_environment();
 
     foreach ($users as $user) {
         // Send password HERE
@@ -460,7 +462,7 @@ function change_password($job) {
             'sftp_port' => Config::getValue('sftp_port'),
             'user' => $user,
         ]);
-        $sent = mail($to, 'Votre mot de passe pour ' . $user->domain_name, $message, $headers);
+        $sent = mail($to, sprintf(_('Your password for %s'), $user->domain_name), $message, $headers);
     }
 
     file_write(json_encode(['users' => $users]), '/opt/autoweb/robot/data/args.json');

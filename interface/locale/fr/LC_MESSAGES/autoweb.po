@@ -1,0 +1,754 @@
+# French translation of AutoWeb (texts of the code in English).
+# Updated by development/update-translations.sh, compiled to autoweb.mo by Ansible (see DEVELOPMENT.md).
+msgid ""
+msgstr ""
+"Project-Id-Version: AutoWeb\n"
+"PO-Revision-Date: 2026-11-26 21:30+0100\n"
+"Last-Translator: AutoWeb\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#, php-format
+msgid "%d / %d account"
+msgstr "%d / %d compte"
+
+#, php-format
+msgid "%d / %d accounts"
+msgstr "%d / %d comptes"
+
+#, php-format
+msgid "%d pending job"
+msgstr "%d tâche en attente"
+
+#, php-format
+msgid "%d pending jobs"
+msgstr "%d tâches en attente"
+
+#, php-format
+msgid "%dd %02dh %02dm"
+msgstr "%dj %02dh %02dm"
+
+#, php-format
+msgid "%s / %s MB (%s %%)"
+msgstr "%s / %s Mo (%s %%)"
+
+#, php-format
+msgid "%s: %s"
+msgstr "%s : %s"
+
+#, php-format
+msgid "%s: cannot be saved (login or e-mail already used)."
+msgstr "%s : enregistrement impossible (login ou e-mail déjà utilisé)."
+
+#, php-format
+msgid "%s: first name or last name missing."
+msgstr "%s : prénom ou nom manquant."
+
+#, php-format
+msgid "%s: invalid e-mail \"%s\"."
+msgstr "%s : e-mail invalide « %s »."
+
+msgid ""
+"/logs: this folder contains the log files of your space: Apache and PHP "
+"accesses and errors"
+msgstr ""
+"/logs : Ce dossier contient les fichiers logs produits par votre espace : "
+"accès et erreurs Apache et PHP"
+
+msgid ""
+"/tmp: this folder is a temporary folder, used for file uploads or to store "
+"the PHP sessions."
+msgstr ""
+"/tmp  : Ce dossier est un dossier temporaire, utilisé lors des uploads de "
+"fichiers ou pour le stockage des sessions PHP."
+
+#, php-format
+msgid "/www: this folder contains the files reachable at %s"
+msgstr "/www  : Ce dossier contient les fichiers qui seront accessibles via %s"
+
+msgid ""
+"<ul>\n"
+"<li>Check that a .htaccess file in the folder or its parent folders does not "
+"block the access</li>\n"
+"<li>Check that the folder has the mode 750 (with <b>read and execute "
+"permissions for the group</b>)\n"
+"<li>See the logs in <pre>logs/error.log</pre> and <pre>logs/access.log</pre> "
+"for more information</li>\n"
+"</ul>"
+msgstr ""
+"<ul>\n"
+"<li>Vérifiez qu'un .htaccess dans le dossier ou les dossiers supérieurs ne "
+"bloque pas l'accès</li>\n"
+"<li>Vérifiez que le dossier est bien en mode 750 (avec des permissions "
+"<b>lecture et exécution pour le groupe</b>)\n"
+"<li>Consultez les logs dans le dossier <pre>logs/error.log</pre> et <pre>logs/"
+"access.log</pre> pour plus d'informations</li>\n"
+"</ul>"
+
+msgid ""
+"<ul>\n"
+"<li>Check that a .htaccess file in the folder or its parent folders does not "
+"contain an <pre>Options -ExecCGI</pre> or <pre>FCGIWrapper</pre> directive.</"
+"li>\n"
+"<li>See the logs in <pre>logs/error.log</pre> and <pre>logs/access.log</pre> "
+"for more information.</li>\n"
+"<li>Contact the support.</li>\n"
+"</ul>"
+msgstr ""
+"<ul>\n"
+"<li>Vérifiez qu'un .htaccess dans le dossier ou les dossiers supérieurs ne "
+"contient pas une directive <pre>Options -ExecCGI</pre> ou <pre>FCGIWrapper</"
+"pre>.</li>\n"
+"<li>Consultez les logs dans le dossier <pre>logs/error.log</pre> et <pre>logs/"
+"access.log</pre> pour plus d'informations.</li>\n"
+"<li>Contactez le support.</li>\n"
+"</ul>"
+
+msgid ""
+"<ul>\n"
+"<li>Check that you upload to the 'www' folder (or one of its subfolders), "
+"and that it is writable.<br /><img src='img/faq/ftp-perm.png'></li>\n"
+"<li>Check that you have not exceeded your quota (a message tells you so "
+"during the upload), especially if you have big files in your <pre>/tmp</pre> "
+"folder.</li>\n"
+"</ul>"
+msgstr ""
+"<ul>\n"
+"<li>Vérifiez que le dossier vers lequel vous envoyez est bien \"www\" (ou un "
+"de ses sous-dossiers) et qu'il est accessible en écriture.<br /><img "
+"src='img/faq/ftp-perm.png'></li>\n"
+"<li>Vérifiez que vous n'avez pas dépassé votre quota (un message vous en "
+"informant s'affiche au moment de l'upload), en particulier si vous avez de "
+"gros fichiers dans votre dossier <pre>/tmp</pre>.</li>\n"
+"</ul>"
+
+msgid ""
+"<ul><li>You can get your password again with the 'Password reminder' "
+"button</li>\n"
+"<li>You can ask for a password change from your user interface: 'User tools' "
+"button, then 'Change the password'.\n"
+"<br />The new password will be sent to you by e-mail.\n"
+"<br />Warning, this also changes the MySQL password!</li></ul>\n"
+"<br />Note: the change is not immediate, the new password takes a few "
+"minutes to be applied."
+msgstr ""
+"<ul><li>Vous pouvez effectuer un rappel de mot de passe à partir du bouton "
+"\"Renvoi du mot de passe\"</li>\n"
+"<li>Vous pouvez effectuer une demande de changement de mot de passe à partir "
+"de votre interface utilisateur : bouton \"Outils utilisateur\" puis \"Changer "
+"le mot de passe\".\n"
+"<br />Le nouveau mot de passe vous sera transmis par mail.\n"
+"<br />Attention, cela changera aussi le mot de passe MySQL !</li></ul>\n"
+"<br />À noter : le changement n'est pas immédiat et quelques minutes sont "
+"nécessaires pour la prise en compte du nouveau mot de passe."
+
+msgid "Access denied"
+msgstr "Accès refusé"
+
+msgid "Access to your web space"
+msgstr "Accès à votre espace Web"
+
+msgid "Account"
+msgstr "Compte"
+
+msgid "Account creation"
+msgstr "Création de compte"
+
+msgid "Account settings"
+msgstr "Modification d'un compte"
+
+msgid "Accounts being created"
+msgstr "En création"
+
+msgid "Active"
+msgstr "Actif"
+
+msgid "Active accounts"
+msgstr "Actifs"
+
+msgid "Administration"
+msgstr "Administration"
+
+#, php-format
+msgid "Administration panel and FAQ: %s"
+msgstr "Panel d'administration et FAQ : %s"
+
+msgid "Administration tools"
+msgstr "Outils Administration"
+
+msgid "All the PHP versions"
+msgstr "Toutes les versions PHP"
+
+msgid "All the statuses"
+msgstr "Tous les statuts"
+
+msgid ""
+"As an unprivileged user, you cannot start a server on a port number below "
+"1024. Use the port assigned to you."
+msgstr ""
+"En tant qu'utilisateur non privilégié, vous ne pouvez pas démarrer de serveur "
+"sur un numéro de port inférieur à 1024. Utilisez le port qui vous a été "
+"assigné."
+
+msgid "AutoWeb"
+msgstr "AutoWeb"
+
+msgid "AutoWeb server"
+msgstr "Serveur AutoWeb"
+
+msgid "Being created"
+msgstr "En création"
+
+msgid "Cannot calculate an original UID after 6 attempts."
+msgstr "Impossible de calculer un identifiant original après 6 essais."
+
+msgid "Cannot connect"
+msgstr "Impossible de se connecter"
+
+msgid "Cannot upload files"
+msgstr "Impossible d'envoyer des fichiers"
+
+msgid "Change the PHP version"
+msgstr "Changer version PHP"
+
+msgid "Change the password"
+msgstr "Changer le mot de passe"
+
+msgid "Change the quota"
+msgstr "Changer quota"
+
+msgid ""
+"Check the settings of the connection: protocol, port, user name, password."
+"<br /><img src='img/faq/ftp-param.png'>"
+msgstr ""
+"Vérifier les paramètres de la connexion : protocole, port, nom "
+"d'utilisateur, mot de passe.<br /><img src='img/faq/ftp-param.png'>"
+
+msgid "Columns"
+msgstr "Colonnes"
+
+msgid "Command line / SSH"
+msgstr "Ligne de commande / SSH"
+
+#, php-format
+msgid "Connection port: %s"
+msgstr "Port de connexion : %s"
+
+msgid "Create"
+msgstr "Créer"
+
+msgid "Create an account"
+msgstr "Créer un compte"
+
+msgid "Create from a .csv file"
+msgstr "Créer à partir d'un .csv"
+
+msgid "Create manually"
+msgstr "Créer manuellement"
+
+msgid "Creation refused, no account was created. Fix, then try again:"
+msgstr "Création refusée, aucun compte n'a été créé. Corrigez puis recommencez :"
+
+#, php-format
+msgid "Creation started again for %d account(s)..."
+msgstr "Création relancée pour %d compte(s)..."
+
+#, php-format
+msgid "Database host: %s"
+msgstr "Hôte de la base de données : %s"
+
+#, php-format
+msgid "Database name: %s"
+msgstr "Nom de la base de données : %s"
+
+msgid "Delete sessions"
+msgstr "Supprimer des sessions"
+
+msgid "Delete the <pre>sess_*</pre> files in the <pre>/tmp</pre> folder."
+msgstr "Effacer les fichiers <pre>sess_*</pre> dans le dossier <pre>/tmp</pre>."
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Disable"
+msgstr "Désactiver"
+
+msgid "Disabled or pending account."
+msgstr "Compte désactivé ou en création."
+
+msgid "Disabling..."
+msgstr "Désactivation en cours..."
+
+msgid "Disks"
+msgstr "Disques"
+
+msgid ""
+"Do not forget to choose a different table prefix for each new WordPress "
+"installation"
+msgstr ""
+"N'oubliez pas de choisir un préfixe de tables différent à chaque nouvelle "
+"installation de WordPress"
+
+msgid "E-mail address:"
+msgstr "Adresse mail :"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid ""
+"Either you use a function that is obsolete in your PHP version "
+"(mysql_connect), or the required PHP module is not installed on the server "
+"or is not up to date. In this case, please contact the support."
+msgstr ""
+"Soit vous utilisez une fonction obsolète sur votre version de PHP "
+"(mysql_connect), soit le module PHP requis n'a pas été installé sur le "
+"serveur ou n'est pas à jour. Dans ce cas, merci de contacter le support."
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Error 403: Forbidden"
+msgstr "Erreur 403 : Accès refusé"
+
+msgid "Error 500"
+msgstr "Erreur 500"
+
+msgid "Error: quota exceeded"
+msgstr "Error : quota exceeded"
+
+msgid "Export (except admins and inactive accounts)"
+msgstr "Exporter (sauf admins et inactifs)"
+
+msgid "FTP"
+msgstr "FTP"
+
+msgid "First name"
+msgstr "Prénom"
+
+msgid "Folder structure"
+msgstr "Structure des dossiers"
+
+msgid "Function disabled for security reasons"
+msgstr "Function disabled for security reasons"
+
+msgid "GB"
+msgstr "Go"
+
+msgid "Generated UID looks corrupted."
+msgstr "L'identifiant généré semble corrompu."
+
+msgid "Get model.csv"
+msgstr "obtenir Model.csv"
+
+#, php-format
+msgid "Hello %s %s,"
+msgstr "Bonjour %s %s,"
+
+msgid "Hello and welcome to the AutoWeb server."
+msgstr "Bonjour et bienvenue sur le serveur AutoWeb."
+
+msgid "Help / FAQ"
+msgstr "Aide / FAQ"
+
+msgid "Here are the accesses you asked to receive."
+msgstr "Voici les accès que vous avez demandé à recevoir."
+
+msgid "How do I connect?"
+msgstr "Comment se connecter ?"
+
+msgid "How do I start my server?"
+msgstr "Comment démarrer mon serveur ?"
+
+msgid "How do I use it?"
+msgstr "Comment s'en servir ?"
+
+msgid ""
+"I use a function documented on php.net and it returns 'function does not "
+"exists'"
+msgstr ""
+"J'utilise une fonction référencée sur le site php.net et elle me retourne "
+"\"function does not exists\""
+
+msgid "I want to change my password / My accesses were stolen"
+msgstr "Je souhaite changer de mot de passe / Je me suis fait voler mes accès"
+
+msgid "Inactive"
+msgstr "Inactif"
+
+msgid "Inactive accounts"
+msgstr "Inactifs"
+
+#, php-format
+msgid "Internet address: %s"
+msgstr "Adresse Internet : %s"
+
+msgid "Last name"
+msgstr "Nom"
+
+#, php-format
+msgid "Line %d"
+msgstr "Ligne %d"
+
+msgid "Logged-in users"
+msgstr "Utilisateurs connectés"
+
+msgid "Login"
+msgstr "Login"
+
+msgid "MiB"
+msgstr "Mio"
+
+msgid "Missing arguments in CSV (did you change the first row?)"
+msgstr ""
+"Colonnes manquantes dans le CSV (avez-vous modifié la première ligne ?)"
+
+msgid "Missing or extra arguments in CSV (did you change the first row?)"
+msgstr ""
+"Colonnes manquantes ou en trop dans le CSV (avez-vous modifié la première "
+"ligne ?)"
+
+msgid "My files are not updated!"
+msgstr "Mes fichiers ne se mettent pas à jour !"
+
+msgid "My server does not start (permission denied)"
+msgstr "Mon serveur refuse de démarrer (permission denied)"
+
+msgid "My server does not start (socket already in use)"
+msgstr "Mon serveur refuse de démarrer (socket already in use)"
+
+msgid "MySQL access"
+msgstr "Accès MySQL"
+
+msgid "No account matches the filters."
+msgstr "Aucun compte ne correspond aux filtres."
+
+msgid "No account to create."
+msgstr "Aucun compte à créer."
+
+msgid ""
+"No creation to start again: already running, or account already created."
+msgstr ""
+"Aucune création à relancer : déjà en cours, ou compte déjà créé."
+
+msgid "Node.js"
+msgstr "Node.js"
+
+msgid ""
+"Node.js is a language to handle HTTP requests directly, with a high level "
+"API and a non-blocking, event-driven approach."
+msgstr ""
+"Node.js est un langage permettant de manipuler directement les requêtes HTTP "
+"avec une API haut niveau et une approche événementielle non bloquante."
+
+msgid ""
+"Not created on the server yet: waiting for the robot, or to be started again "
+"with \"Start the creation again\""
+msgstr ""
+"Pas encore créé sur le serveur : en attente du robot, ou à reprendre avec "
+"Relancer la création"
+
+msgid "Notes:"
+msgstr "Notes :"
+
+msgid ""
+"On the AutoWeb server, put your files in your <pre>nodejs/</pre> folder.<br /"
+"><strong>Warning</strong>: a network port is assigned to you to run your "
+"server, please only use this port to start your server. Otherwise, your "
+"process is automatically killed within a few seconds, and an error is shown "
+"in your user interface."
+msgstr ""
+"Sur le serveur AutoWeb, placez vos fichiers dans votre dossier <pre>nodejs/</"
+"pre>.<br /><strong>Attention</strong> : vous avez un port réseau assigné pour "
+"mettre en route votre serveur, veuillez n'utiliser que ce port pour lancer "
+"votre serveur. Dans le cas contraire, votre processus sera automatiquement "
+"tué dans les secondes qui suivent et une erreur s'affichera dans votre "
+"interface utilisateur."
+
+msgid "PHP"
+msgstr "PHP"
+
+msgid "PHP not run: I get the raw PHP file instead of the HTML page"
+msgstr "PHP non exécuté : je reçois le fichier PHP brut au lieu de la page HTML"
+
+msgid "PHP version"
+msgstr "Version PHP"
+
+msgid "Password"
+msgstr "Mot de passe"
+
+#, php-format
+msgid "Password change, PHP version change, Node.js application start: %s"
+msgstr ""
+"Modification de mot de passe, changement de version de PHP, lancement "
+"d'application Node.js : %s"
+
+msgid "Password reminder"
+msgstr "Renvoi du mot de passe"
+
+#, php-format
+msgid "Password: %s"
+msgstr "Mot de passe : %s"
+
+msgid "Personal tools"
+msgstr "Outils personnels"
+
+msgid "Quota"
+msgstr "Quota"
+
+msgid "Quota exceeded"
+msgstr "Quota dépassé"
+
+msgid "Reactivate"
+msgstr "Réactiver"
+
+msgid "Reactivating..."
+msgstr "Réactivation en cours..."
+
+msgid "Rebuilding..."
+msgstr "Reconstruction en cours..."
+
+msgid "Repair"
+msgstr "Réparer"
+
+msgid "Repair all the accounts"
+msgstr "Réparer tous les comptes"
+
+msgid "Repair job started..."
+msgstr "Tâche de réparation lancée..."
+
+msgid "SFTP access (secure)"
+msgstr "Accès SFTP (sécurisé)"
+
+#, php-format
+msgid "SFTP host: %s"
+msgstr "Hôte SFTP : %s"
+
+msgid "Scroll the table horizontally to see all the columns and buttons."
+msgstr ""
+"Faites défiler le tableau horizontalement pour voir toutes les colonnes et "
+"les boutons."
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Search (name, e-mail, login, description...)"
+msgstr "Rechercher (nom, e-mail, login, description...)"
+
+msgid ""
+"See the logs in <pre>logs/error.log</pre> for more details. If you think "
+"that you are not responsible for the error, please contact the support."
+msgstr ""
+"Consultez les logs dans le dossier <pre>logs/error.log</pre> pour plus de "
+"détails. Si vous pensez que vous n'êtes pas responsable de l'erreur, merci de "
+"contacter le support."
+
+msgid "Send the password again"
+msgstr "Renvoyer le mot de passe"
+
+msgid "Server status"
+msgstr "État du serveur"
+
+msgid "Site"
+msgstr "Site"
+
+msgid "Start the creation again"
+msgstr "Relancer la création"
+
+#, php-format
+msgid "Start the pending creations again (%d)"
+msgstr "Relancer les créations en attente (%d)"
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "Structure of your space"
+msgstr "Structure de votre espace"
+
+msgid "Submit"
+msgstr "Valider"
+
+msgid "System load"
+msgstr "Charge système"
+
+msgid "The PHP version is being changed..."
+msgstr "La version de PHP est en cours de changement..."
+
+msgid "The creation job could not be started."
+msgstr "Le lancement de la tâche de création a rencontré un problème."
+
+#, php-format
+msgid "The creation job of %d account(s) was started..."
+msgstr "La tâche de création de %d compte(s) a été lancée..."
+
+msgid "The creation job of the account was started..."
+msgstr "La tâche de création de l'utilisateur a été lancée..."
+
+msgid ""
+"The feature you are trying to use was disabled. If you cannot work around "
+"the problem, please contact the support."
+msgstr ""
+"La fonctionnalité que vous essayez d'utiliser a été désactivée. S'il n'est "
+"pas possible de contourner le problème, merci de contacter le support."
+
+msgid "The operation failed."
+msgstr "L'opération a rencontré une erreur."
+
+msgid "The password is being sent..."
+msgstr "Mot de passe en cours d'envoi..."
+
+msgid "The password will be changed..."
+msgstr "Le mot de passe va être changé..."
+
+msgid "The password will be sent..."
+msgstr "Le mot de passe va être envoyé..."
+
+msgid "The quota is being changed..."
+msgstr "Le quota est en cours de changement..."
+
+msgid ""
+"The shell runs in a chroot environment: a subset of the commands is "
+"available, but not all of them.<br />\n"
+"<p>Some available commands:</p>\n"
+"<ul><li><b><pre>mysql&gt;</pre></b> <pre>mysql -h 127.0.0.1 -u login -p "
+"database</pre> (replace login and database by your accesses).</li>\n"
+"<li><b><pre>php&gt;</pre></b> <pre>php myfile.php</pre> (runs a given PHP "
+"version: PHP CLI)</li></ul>\n"
+"<p>Note: some libraries can be missing, which prevents some commands from "
+"running, especially some PHP extensions used with PHP CLI. In this case, "
+"please contact the support to add them to the chroot environment.</p>"
+msgstr ""
+"Le shell tourne dans un environnement chrooté, ce qui signifie qu'un sous-"
+"ensemble des commandes est disponible, mais pas toutes.<br />\n"
+"<p>Quelques commandes disponibles :</p>\n"
+"<ul><li><b><pre>mysql&gt;</pre></b> <pre>mysql -h 127.0.0.1 -u login -p "
+"database</pre> (remplacer login et database par vos accès).</li>\n"
+"<li><b><pre>php&gt;</pre></b> <pre>php monfichier.php</pre> (exécute une "
+"version particulière de PHP: PHP CLI)</li></ul>\n"
+"<p>À noter : il peut manquer certaines librairies qui empêchent certaines "
+"commandes de s'exécuter, en particulier certaines extensions de PHP "
+"lorsqu'elles sont utilisées avec PHP CLI, dans ce cas veuillez contacter le "
+"support pour les ajouter à l'environnement chroot.</p>"
+
+msgid ""
+"The size of the files of your web space is over the quota: please contact "
+"the support, or delete or compress the files you do not need."
+msgstr ""
+"le poids des fichiers sur votre espace web dépasse le quota, merci de "
+"contacter le support ou effacer/compresser les fichiers superflus."
+
+#, php-format
+msgid "The user email %s already exists in database."
+msgstr "L'adresse e-mail %s existe déjà dans la base de données."
+
+msgid "This is the folder where you must put the files of your website."
+msgstr ""
+"C'est dans ce dossier que vous devez déposer vos fichiers de site Internet."
+
+msgid ""
+"Two possible causes: either you did not empty the cache of your browser "
+"(CTRL+F5), or you deleted, overwrote or replaced the www folder.<br />\n"
+"The www folder is a symbolic link that is part of a chroot environment: by "
+"replacing it with a real folder, you break the link between this folder and "
+"the web server.<br />\n"
+"If your folder is in this situation and you cannot find your files anymore, "
+"please contact the support.<br />\n"
+"<br />\n"
+"This should not happen anymore, as the parent folder is now <a href='https://"
+"en.wikipedia.org/wiki/Chattr'>immutable</a>. Deleting the symbolic links "
+"requires the <i>chattr -i</i> command: it can only be done on purpose."
+msgstr ""
+"Deux solutions : soit vous n'avez pas vidé le cache de votre navigateur "
+"(CTRL+F5), soit vous avez supprimé/écrasé/remplacé le dossier www.<br />\n"
+"Le dossier www est un lien symbolique qui fait partie d'un environnement "
+"chroot, en le remplaçant par un dossier réel vous cassez le lien entre ce "
+"dossier et le pointage du serveur web.<br />\n"
+"Si votre dossier s'est trouvé dans cette situation, et que vous ne retrouvez "
+"plus vos fichiers, merci de contacter le support.<br />\n"
+"<br />\n"
+"Cette situation ne devrait plus se produire car à présent le dossier "
+"supérieur est <a href='https://en.wikipedia.org/wiki/Chattr'>immutable</a>. "
+"Pour effacer les liens symboliques, le lancement de la commande <i>chattr -"
+"i</i> est nécessaire, il faudrait le faire exprès."
+
+msgid "Unable to open the file."
+msgstr "Impossible d'ouvrir le fichier."
+
+#, php-format
+msgid "User name: %s"
+msgstr "Nom d'utilisateur : %s"
+
+msgid "User processes"
+msgstr "Processus utilisateurs"
+
+msgid "User tools"
+msgstr "Outils Utilisateur"
+
+msgid "Users"
+msgstr "Utilisateurs"
+
+msgid ""
+"Warning: it is never emptied automatically; if your disk quota is exceeded, "
+"think of checking this folder."
+msgstr ""
+"Attention : il n'est jamais vidé automatiquement, en cas de dépassement de "
+"quota disque, pensez à consulter ce dossier."
+
+msgid "Welcome to your web space."
+msgstr "Bienvenue sur votre espace web."
+
+msgid "What is Node.js?"
+msgstr "C'est quoi Node.js ?"
+
+msgid "Which commands are available?"
+msgstr "Quelles sont les commandes accessibles ?"
+
+msgid ""
+"You can connect to the server with SSH, on port %sftp_port%.\n"
+"<ul><li>From Linux, on the command line: <pre>%ssh_command%</pre> (on the "
+"first connection, accept the fingerprint of the key of the server)</li>\n"
+"<li>From Windows, with an SSH client such as <a href='http://"
+"www.putty.org/'>Putty</a>.</li></ul>"
+msgstr ""
+"Il est possible de se connecter en SSH au serveur, sur le port %sftp_port%.\n"
+"<ul><li>Via Linux avec la ligne de commande : <pre>%ssh_command%</pre> (à la "
+"première connexion, acceptez l'empreinte de la clé du serveur)</li>\n"
+"<li>Via Windows avec un client SSH comme <a href='http://www.putty.org/'>Putty</"
+"a>.</li></ul>"
+
+msgid ""
+"You can start your server on the command line with the <pre>node "
+"yourfile.js</pre> command, or with the web interface. Warning: with the web "
+"interface, your file must be named <strong>main.js</strong> and be at the "
+"root of the <pre>nodejs/</pre> folder."
+msgstr ""
+"Vous pouvez démarrer votre serveur en ligne de commande avec la commande "
+"<pre>node votrefichier.js</pre>, ou utiliser l'interface web. Attention, si "
+"vous utilisez l'interface web, votre fichier devra obligatoirement s'appeler "
+"<strong>main.js</strong> et se trouver à la racine du dossier <pre>nodejs/</"
+"pre>"
+
+msgid ""
+"You or another user of the server already use the port on which you try to "
+"start your server. Check that the port is yours, and that none of your other "
+"processes is running (<pre>ps -u</pre> command to show your running "
+"processes)."
+msgstr ""
+"Vous ou un autre utilisateur du serveur utilise déjà le port sur lequel vous "
+"tentez de lancer votre serveur. Vérifiez que le port vous appartient bien, et "
+"qu'aucun autre processus n'est lancé de votre part (commande <pre>ps -u</pre> "
+"pour afficher vos processus en cours d'exécution)."
+
+#, php-format
+msgid "Your password for %s"
+msgstr "Votre mot de passe pour %s"
+
+msgid "firstname.lastname@example.com"
+msgstr "prenom.nom@example.com"
+
+#, php-format
+msgid "phpMyAdmin access: %s"
+msgstr "Accès phpMyAdmin : %s"

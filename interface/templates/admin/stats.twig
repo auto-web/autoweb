@@ -25,7 +25,7 @@
 
                 <div class="fs-3 fw-semibold">
                     {{ server_stats.ram.used_gb }}
-                    / {{ server_stats.ram.total_gb }} Go
+                    / {{ server_stats.ram.total_gb }} {{ 'GB'|trans }}
                 </div>
 
                 <div class="progress mt-3">
@@ -40,7 +40,7 @@
     <div class="col-md-4">
         <div class="card h-100 border-0 shadow-sm">
             <div class="card-body">
-                <div class="text-muted small">Charge système</div>
+                <div class="text-muted small">{{ 'System load'|trans }}</div>
 
                 <div class="fs-5 fw-semibold">
                     {{ server_stats.load['1min'] }}
@@ -72,7 +72,7 @@
     <div class="col-md-4">
         <div class="card h-100 border-0 shadow-sm">
             <div class="card-body">
-                <div class="text-muted small">Processus utilisateurs</div>
+                <div class="text-muted small">{{ 'User processes'|trans }}</div>
 
                 <div class="fs-3 fw-semibold">
                     {{ server_stats.processes.count }}
@@ -85,7 +85,7 @@
         <div class="card h-100 border-0 shadow-sm">
             <div class="card-body">
                 <div class="text-muted small">
-                    Utilisateurs connectés
+                    {{ 'Logged-in users'|trans }}
                 </div>
 
                 <div class="fs-3 fw-semibold">
@@ -110,7 +110,7 @@
         <div class="card border-0 shadow-sm mt-3">
             <div class="card-body">
                 <h5 class="card-title mb-4">
-                    Disques
+                    {{ 'Disks'|trans }}
                 </h5>
 
                 {% for disk in server_stats.disk %}
@@ -118,7 +118,7 @@
                         <div>
                             <strong>{{ disk.mountpoint }}</strong>
                             <small class="text-muted ms-2">
-                                {{ disk.used_gb }} / {{ disk.total_gb }} Go
+                                {{ disk.used_gb }} / {{ disk.total_gb }} {{ 'GB'|trans }}
                             </small>
                         </div>
 

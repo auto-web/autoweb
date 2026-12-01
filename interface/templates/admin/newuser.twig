@@ -2,35 +2,35 @@
 
 {% block content %}
 
-<h2 class="m-2 mt-4">Création de compte</h2>
-<h3 class="m-2 mt-4">Créer à partir d'un .csv</h3>
+<h2 class="m-2 mt-4">{{ 'Account creation'|trans }}</h2>
+<h3 class="m-2 mt-4">{{ 'Create from a .csv file'|trans }}</h3>
 <form enctype="multipart/form-data" method="post">
     <input type="file" name="new_users_info" id="new_users_info">
-    <input type="submit" value="Créer">
+    <input type="submit" value="{{ 'Create'|trans }}">
 </form>
-<a href="files/model.csv" class="btn btn-primary rounded">obtenir Model.csv</a>
+<a href="files/model.csv" class="btn btn-primary rounded">{{ 'Get model.csv'|trans }}</a>
 
-<h3 class="m-2 mt-4">Créer manuellement</h3>
+<h3 class="m-2 mt-4">{{ 'Create manually'|trans }}</h3>
 <form  method="post">
     <table class="table">
         <tr>
-            <td>Prénom</td>
+            <td>{{ 'First name'|trans }}</td>
             <td><input type="text" name="first_name" id="first_name" required></td>
         </tr>
         <tr>
-            <td>Nom</td>
+            <td>{{ 'Last name'|trans }}</td>
             <td><input type="text" name="last_name" id="last_name" required></td>
         </tr>
         <tr>
-            <td>Email</td>
+            <td>{{ 'Email'|trans }}</td>
             <td><input type="email" name="email" id="email" required></td>
         </tr>
         <tr>
-            <td>Description</td>
+            <td>{{ 'Description'|trans }}</td>
             <td><input type="text" name="description" id="description" required></td>
         </tr>
     </table>
-    <input type="submit" value="Créer">
+    <input type="submit" value="{{ 'Create'|trans }}">
 </form>
 
 {% endblock %}

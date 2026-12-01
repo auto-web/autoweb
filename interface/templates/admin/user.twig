@@ -2,47 +2,47 @@
 
 {% block content %}
 
-<h2 class="m-2 mt-4">Modification d'un compte</h3>
+<h2 class="m-2 mt-4">{{ 'Account settings'|trans }}</h3>
     <table class="table">
         <tr>
-            <td>Prénom</td>
+            <td>{{ 'First name'|trans }}</td>
             <td>{{ user.first_name }}</td>
         </tr>
         <tr>
-            <td>Nom</td>
+            <td>{{ 'Last name'|trans }}</td>
             <td>{{ user.last_name }}</td>
         </tr>
         <tr>
-            <td>Email</td>
+            <td>{{ 'Email'|trans }}</td>
             <td>{{ user.email }}</td>
         </tr>
         <tr>
-            <td>Site</td>
+            <td>{{ 'Site'|trans }}</td>
             <td><a href="//{{ user.domain_name }}">{{ user.domain_name }}</a></td>
         </tr>
         <tr>
-            <td>Quota</td>
+            <td>{{ 'Quota'|trans }}</td>
             <td><form action="#" method="post">
-                <progress max="{{ user.quota.quota_limit }}" value="{{ user.quota.quota_used }}">{{ user.quota.quota_used }} Mio / {{ user.quota.quota_limit }} Mio</progress>
-                {{ user.quota.quota_used }} Mio /
+                <progress max="{{ user.quota.quota_limit }}" value="{{ user.quota.quota_used }}">{{ user.quota.quota_used }} {{ 'MiB'|trans }} / {{ user.quota.quota_limit }} {{ 'MiB'|trans }}</progress>
+                {{ user.quota.quota_used }} {{ 'MiB'|trans }} /
         {% if is_admin %}
-        <input type="number" size="5" name="quota" value="{{ user.quota.quota_limit }}" /> Mio
+        <input type="number" size="5" name="quota" value="{{ user.quota.quota_limit }}" /> {{ 'MiB'|trans }}
                 <input type="hidden" name="user_id" value="{{ user.id }}">
-                <input type="submit" value="Changer quota" />
+                <input type="submit" value="{{ 'Change the quota'|trans }}" />
         {% else %}
-        {{ user.quota.quota_limit }} Mio
+        {{ user.quota.quota_limit }} {{ 'MiB'|trans }}
         {% endif %}
             </form></td>
         </tr>
         <tr>
-            <td>Mot de passe</td>
+            <td>{{ 'Password'|trans }}</td>
             <td><form action="#" method="post">
-            <input type="submit" class="btn btn-primary" name="send_password" value="Renvoyer le mot de passe" />
-            <input type="submit" class="btn btn-primary" name="change_password" value="Changer le mot de passe" />
+            <input type="submit" class="btn btn-primary" name="send_password" value="{{ 'Send the password again'|trans }}" />
+            <input type="submit" class="btn btn-primary" name="change_password" value="{{ 'Change the password'|trans }}" />
         </form></td>
         </tr>
         <tr>
-            <td>Version PHP</td>
+            <td>{{ 'PHP version'|trans }}</td>
             <td><form action="#" method="post">
                 <select name="php_version" id="php_version">
                 {% for valid_php_version in valid_php_versions %}
@@ -50,7 +50,7 @@
                 {% endfor %}
                 </select>
                 <input type="hidden" name="user_id" value="{{ user.id }}">
-                <input type="submit" value="Changer version PHP">
+                <input type="submit" value="{{ 'Change the PHP version'|trans }}">
             </form></td>
         </tr>
     </table>

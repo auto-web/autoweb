@@ -188,7 +188,7 @@ class ServerStats {
         return [
             'seconds' => $uptime,
             'human' => sprintf(
-                '%dj %02dh %02dm',
+                _('%dd %02dh %02dm'),
                 $days,
                 $hours,
                 $minutes

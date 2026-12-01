@@ -35,6 +35,10 @@ captcha_pubkey: ""
 # The jobs to do or running are never deleted. 0: all the jobs are kept.
 jobs_retention_days: 90
 
+# Language of the web interface, of its FAQ and of the e-mails: en, or a language translated in
+# interface/locale/ (fr). English when missing.
+interface_language: "en"
+
 #
 # ---- Mail Quota ----
 #

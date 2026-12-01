@@ -59,6 +59,18 @@ mariadb autoweb < /var/backups/autoweb/autoweb-<date>.sql
 
 These actions are done only once, after the upgrade that introduces them, on the servers installed before it. They have no effect on a new installation, and can safely be run again.
 
+### Language of the interface (`interface_language`)
+
+**Why.** The texts of the web interface, of its FAQ and of the e-mails are now in English in the code, and translated with gettext. The language of the server is `interface_language` in the configuration, and is English when this key is missing: a server installed before this upgrade, in French until then, switches to English.
+
+**To keep French**, before running `install.yml`, add to `robot/data/config.yml`:
+
+```yaml
+interface_language: "fr"
+```
+
+`install.yml` generates the system locales and compiles the translations (`locale/*/LC_MESSAGES/autoweb.mo`). To check: `grep interface_language /opt/autoweb/interface/config.php` shows `$interface_language='fr';`.
+
 ### Apache logs of the users outside of their home
 
 **Why.** The logs of each site were written in `~/logs`, a directory the user could modify. Apache opens these files as root: if the user deleted this directory, Apache stopped on the next reload (logrotate does one every night) for every site, and a symlink let the user make root write anywhere.

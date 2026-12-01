@@ -3,8 +3,8 @@ require_once 'vendor/autoload.php';
 
 require_once __DIR__ . '/lib/Config.class.php';
 
-$loader = new \Twig\Loader\FilesystemLoader('templates');
-$twig = new \Twig\Environment($loader);
+require_once __DIR__ . '/lib/I18n.php';
+$twig = twig_environment();
 
 require_once 'lib/User.class.php';
 require_once 'lib/Quota.class.php';
@@ -38,7 +38,7 @@ if (@$_SESSION['admin'] || $_SESSION['user']) {
 } else {
     header('WWW-Authenticate: Basic realm="AutoWeb"');
     header('HTTP/1.0 401 Unauthorized');
-    echo 'Access denied';
+    echo _('Access denied');
     exit();
 }
 
@@ -51,33 +51,33 @@ if (isset($user_id)) {
 
     if (isset($_POST['php_version']) && in_array($_POST['php_version'], $valid_php_versions)) {
         if (Job::addJob('change_php_version', json_encode([['user_id' => $user_id, 'php_version' => $_POST['php_version']]]))) {
-            $messages[] = ['type' => 'success', 'message' => 'La version de PHP est en cours de changement...'];
+            $messages[] = ['type' => 'success', 'message' => _('The PHP version is being changed...')];
         } else {
-            $messages[] = ['type' => 'danger', 'message' => 'L\'opération a rencontré une erreur.'];
+            $messages[] = ['type' => 'danger', 'message' => _('The operation failed.')];
         }
     }
 
     if ($is_admin && isset($_POST['quota']) && is_numeric($_POST['quota']) && $_POST['quota'] >= 0) {
         if (Job::addJob('change_quota', json_encode([['user_id' => $user_id, 'quota_limit' => $_POST['quota']]]))) {
-            $messages[] = ['type' => 'success', 'message' => 'Le quota est en cours de changement...'];
+            $messages[] = ['type' => 'success', 'message' => _('The quota is being changed...')];
         } else {
-            $messages[] = ['type' => 'danger', 'message' => 'L\'opération a rencontré une erreur.'];
+            $messages[] = ['type' => 'danger', 'message' => _('The operation failed.')];
         }
     }
 
     if (isset($_POST['send_password'])) {
         if (Job::addJob('send_password', json_encode([['user_id' => $user_id]]))) {
-            $messages[] = ['type' => 'success', 'message' => 'Le mot de passe va être envoyé...'];
+            $messages[] = ['type' => 'success', 'message' => _('The password will be sent...')];
         } else {
-            $messages[] = ['type' => 'danger', 'message' => 'L\'opération a rencontré une erreur.'];
+            $messages[] = ['type' => 'danger', 'message' => _('The operation failed.')];
         }
     }
 
     if (isset($_POST['change_password'])) {
         if (Job::addJob('change_password', json_encode([['user_id' => $user_id]]))) {
-            $messages[] = ['type' => 'success', 'message' => 'Le mot de passe va être changé...'];
+            $messages[] = ['type' => 'success', 'message' => _('The password will be changed...')];
         } else {
-            $messages[] = ['type' => 'danger', 'message' => 'L\'opération a rencontré une erreur.'];
+            $messages[] = ['type' => 'danger', 'message' => _('The operation failed.')];
         }
     }
 
@@ -85,7 +85,7 @@ if (isset($user_id)) {
     $user->loadUserByID($user_id);
     // Disabled account, or pending one (not created on the system yet: "Réparer" in the admin page)
     if ($user->status !== User::STATUS_ACTIVE) {
-        echo 'disabled or pending user.';
+        echo _('Disabled or pending account.');
         die;
     }
 

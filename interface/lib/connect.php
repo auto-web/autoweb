@@ -1,5 +1,5 @@
 <?php
-require_once dirname(__FILE__).'/../config.php';
+require_once __DIR__ . '/Config.class.php';
 
 /**
  * Connection to the autoweb database. Opened once per PHP process:
@@ -11,7 +11,8 @@ require_once dirname(__FILE__).'/../config.php';
 function connect() {
     static $pdo = null;
     $dbUsername = 'autoweb';
-    global $dbPassword;
+    // From the Config class: config.php may already be loaded by it, in its own scope (no global variable)
+    $dbPassword = Config::getValue('dbPassword');
     $dbName = 'autoweb';
     $dbHost = 'localhost';
 

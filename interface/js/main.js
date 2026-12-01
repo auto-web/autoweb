@@ -2,6 +2,16 @@ var autoweb = {
 
     jobs: [],
     is_admin: false,
+    // Translated texts, set by templates/base.twig
+    i18n: {},
+
+    // Text of autoweb.i18n, each %d replaced by the next number
+    text: function(key) {
+        var numbers = Array.prototype.slice.call(arguments, 1);
+        return (autoweb.i18n[key] || key).replace(/%d/g, function() {
+            return numbers.shift();
+        });
+    },
 
     main: function() {
         if (autoweb.is_admin) {
@@ -27,7 +37,7 @@ var autoweb = {
                 jQuery('#jobs-tooltip').html('<ul>' + autoweb.jobs.reduce(function(result, item) {
                     return result + '<li>' + (item.status == 'running' ? '<div class="spinner"><div class="double-bounce1"></div><div class="double-bounce2"></div></div>' : '') + '<span>' + item.date + ' ' + item.operation + '</span></li>';
                 }, '') + '</ul>');
-                jQuery('#jobs-notify').addClass('has-jobs').find('.content').html('<a href="#" class="btn btn-info m-2 rounded">' + jobs.length + ' ' + (jobs.length <= 1 ? 'tâche' : 'tâches') + ' en attente</a>');
+                jQuery('#jobs-notify').addClass('has-jobs').find('.content').html('<a href="#" class="btn btn-info m-2 rounded">' + autoweb.text(jobs.length <= 1 ? 'jobsOne' : 'jobsMany', jobs.length) + '</a>');
                 jQuery('#jobs-notify a').click(autoweb.onClickJobsNotification);
                 setTimeout(autoweb.refreshJobs, 10000);
             } else {
@@ -174,7 +184,7 @@ var autoweb = {
                 }
             });
 
-            jQuery('#users-count').text(shown + ' / ' + rows.length + ' compte' + (rows.length > 1 ? 's' : ''));
+            jQuery('#users-count').text(autoweb.text(rows.length > 1 ? 'accountsMany' : 'accountsOne', shown, rows.length));
             jQuery('#users-empty').toggleClass('d-none', shown > 0);
             table.updateScroll();
         },

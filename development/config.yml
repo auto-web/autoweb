@@ -15,6 +15,7 @@ admin_password: ""
 captcha_pubkey: ""
 # Finished jobs kept 90 days (0: all kept)
 jobs_retention_days: 90
+interface_language: "fr"
 
 # ---- Mail Quota ----
 sendmailwrapper_mysql_password: "sendmailwrapperpw"

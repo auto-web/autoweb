@@ -128,7 +128,7 @@ class User {
         $uid = $this->generate_uid();
 
         if (!preg_match('/^[a-z0-9]+$/', $uid)) {
-            throw new Exception('Generated UID looks corrupted.');
+            throw new Exception(_('Generated UID looks corrupted.'));
             return false;
         }
 
@@ -138,12 +138,12 @@ class User {
             $uid = $this->generate_uid($tries);
         }
         if ($tries >= 6) {
-            throw new Exception('Cannot calculate an original UID after 6 attempts.');
+            throw new Exception(_('Cannot calculate an original UID after 6 attempts.'));
             return false;
         }
 
         if ($this->getUserByEmail($this->email)) {
-                throw new Exception(sprintf('The user email %s already exists in database.', $this->email));
+                throw new Exception(sprintf(_('The user email %s already exists in database.'), $this->email));
                 return false;
         }
 

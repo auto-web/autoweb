@@ -119,8 +119,9 @@ jobs:
 
       - uses: actions/checkout@v5
 
+      # gettext: xgettext, msgcmp and msgfmt of development/update-translations.sh
       - name: Install the tools
-        run: ../.github/scripts/setup-debian.sh mariadb-client
+        run: ../.github/scripts/setup-debian.sh mariadb-client gettext
 
       # --no-check-publish: the interface is not a published package (name, description, license)
       - name: Validate composer.json and composer.lock
@@ -137,6 +138,18 @@ jobs:
 
       - name: Check for security advisories
         run: composer audit --locked
+
+      # Every text of the PHP files, of the Twig templates and of faq.ini is translated in each .po, none fuzzy
+      - name: Check the translations
+        run: ../development/update-translations.sh --check
+
+      # Every INI section of faq.ini is a question with a section, a question and an answer
+      - name: Check faq.ini
+        run: >-
+          php -r '$ini = parse_ini_file("faq.ini", true, INI_SCANNER_NORMAL) or exit(1);
+          foreach ($ini as $name => $question) { foreach (["section", "question", "answer"] as $key) {
+          if (($question[$key] ?? "") === "") { echo "$name: no $key\n"; exit(1); } } }
+          echo count($ini), " questions\n";'
 
       # Same DB and user as robot/roles/install/tasks/autoweb.yml
       - name: Create the autoweb DB

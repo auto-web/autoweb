@@ -3,8 +3,8 @@ require_once 'vendor/autoload.php';
 
 require_once __DIR__ . '/lib/Config.class.php';
 
-$loader = new \Twig\Loader\FilesystemLoader('templates');
-$twig = new \Twig\Environment($loader);
+require_once __DIR__ . '/lib/I18n.php';
+$twig = twig_environment();
 
 
 require_once 'lib/User.class.php';
@@ -18,9 +18,9 @@ if (isset($_POST['email'])) {
     $user = User::getUsers(['email' => $_POST['email'], 'status' => User::STATUS_ACTIVE]);
     if (count($user) == 1) {
         if (Job::addJob('send_password', json_encode([['user_id' => $user[0]->id]]))) {
-            $messages[] = ['type' => 'success', 'message' => 'Mot de passe en cours d\'envoi...'];
+            $messages[] = ['type' => 'success', 'message' => _('The password is being sent...')];
         } else {
-            $messages[] = ['type' => 'danger', 'message' => 'L\'opération a rencontré une erreur.'];
+            $messages[] = ['type' => 'danger', 'message' => _('The operation failed.')];
         }
     }
 }
