@@ -193,7 +193,7 @@
 
 # All the languages, whatever the language of the server. Compiled next to the .mo, then copied: changed only when
 # the .mo changes. The fcgid processes keep the .mo in memory: Apache is restarted.
-# The temporary .mo.new is also written and removed in check mode (-C): the copy compares it with the .mo.
+# In check mode (-C), msgfmt is skipped: no .mo.new to copy, the copy is skipped too.
 - name: "Compile the translations"
   command:
     cmd: "msgfmt --check --output-file={{ item.path | dirname }}/autoweb.mo.new {{ item.path }}"
@@ -201,7 +201,6 @@
   loop_control:
     label: "{{ item.path }}"
   changed_when: false
-  check_mode: false
 
 - name: "Install the compiled translations"
   copy:
@@ -212,6 +211,7 @@
   loop: "{{ autoweb_translations.files }}"
   loop_control:
     label: "{{ item.path | dirname }}/autoweb.mo"
+  when: not ansible_check_mode
   notify: Restart apache2
 
 - name: "Remove the temporary compiled translations"
@@ -222,7 +222,6 @@
   loop_control:
     label: "{{ item.path | dirname }}/autoweb.mo.new"
   changed_when: false
-  check_mode: false
 
 # Database schema: Phinx migrations of interface/db/migrations (configuration in interface/phinx.php)
 # Exit code of "phinx status": 0 = up to date, 3 = pending migrations, other = error
