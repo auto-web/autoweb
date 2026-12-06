@@ -1,7 +1,7 @@
 ---
 # One-time migration (see UPGRADE.md), only run with: ansible-playbook install.yml --tags migrate-user-logs
 # The Apache logs of the users move from ~/logs (modifiable by the user) to /var/log/apache2/autoweb/<user>,
-# shown read-only in ~/logs (roles/create_user/tasks/logs.yml). The old ~/logs is kept as ~/logs-old.
+# shown read-only in ~/logs (roles/create_user/tasks/logs.yml). The old logs written by Apache are moved there too.
 
 - name: "Read the autoweb users"
   ansible.mysql.mysql_query:
@@ -28,18 +28,76 @@
     label: "{{ item.unix_username }}"
   register: migrate_homes
 
-# Not moved when ~/logs is already the mount (migration done). mv -T renames ~/logs itself, even a symlink.
-- name: "Move the old ~/logs to ~/logs-old"
+# Destination of the old logs, with the same rights as roles/create_user/tasks/logs.yml
+- name: "Mkdir /var/log/apache2/autoweb"
+  file:
+    path: "/var/log/apache2/autoweb"
+    state: directory
+    owner: root
+    group: root
+    mode: 0711
+
+- name: "Mkdir /var/log/apache2/autoweb/<user>"
+  file:
+    path: "/var/log/apache2/autoweb/{{ item.item.unix_username }}"
+    state: directory
+    owner: root
+    group: "{{ item.item.unix_username }}"
+    mode: 0750
+  loop: "{{ migrate_homes.results }}"
+  loop_control:
+    label: "{{ item.item.unix_username }}"
+  when: item.stat.exists
+
+# Root only: what the old ~/logs held, and is not moved to the logs, stays here
+- name: "Mkdir /var/log/apache2/autoweb-migration"
+  file:
+    path: "/var/log/apache2/autoweb-migration"
+    state: directory
+    owner: root
+    group: root
+    mode: 0700
+
+# The old ~/logs belonged to the user, who could put anything there. So:
+# - ~/logs is first moved out of the home (mv -T moves ~/logs itself, even a symlink) to a directory only root can
+#   access: the user cannot change it any more while it is sorted;
+# - only the logs written by Apache are moved to /var/log/apache2/autoweb/<user>: regular files owned by root (the
+#   user cannot create one), with a single link (no hardlink to another file), named access.log* or error.log*
+#   (the rotated names of logrotate are kept: the new logrotate conf goes on rotating them);
+# - all the rest stays in /var/log/apache2/autoweb-migration/<user> (listed by the next task).
+# Before the vhost is generated again (last task): Apache then goes on writing to the moved access.log and error.log.
+# Nothing is done when ~/logs is already the mount (migration done).
+- name: "Move the old ~/logs to /var/log/apache2/autoweb/<user>"
   shell:
+    executable: /bin/bash
     cmd: |
+      set -eu -o pipefail
       logs="{{ configs.chroot_path }}/home/{{ item.item.unix_username }}/logs"
+      dest="/var/log/apache2/autoweb/{{ item.item.unix_username }}"
+      staging="/var/log/apache2/autoweb-migration/{{ item.item.unix_username }}"
       if { [ -e "$logs" ] || [ -L "$logs" ]; } && ! mountpoint -q "$logs"; then
-          old="$logs-old"
-          if [ -e "$old" ] || [ -L "$old" ]; then
-              old="$old-$(date +%Y%m%d-%H%M%S)"
+          if [ -e "$staging" ] || [ -L "$staging" ]; then
+              staging="$staging-$(date +%Y%m%d-%H%M%S)"
           fi
-          mv -T -- "$logs" "$old"
-          echo "moved to $old"
+          mv -T -- "$logs" "$staging"
+          echo "moved to $staging"
+          if [ -d "$staging" ] && [ ! -L "$staging" ]; then
+              find "$staging" -mindepth 1 -maxdepth 1 -type f -user root -links 1 \
+                  \( -name 'access.log*' -o -name 'error.log*' \) -print0 |
+              while IFS= read -r -d '' f; do
+                  name="$(basename -- "$f")"
+                  # Never overwrites a log already there
+                  if [ ! -e "$dest/$name" ] && [ ! -L "$dest/$name" ]; then
+                      mv -T -- "$f" "$dest/$name"
+                      chown root:adm -- "$dest/$name"
+                      chmod 0644 -- "$dest/$name"
+                      echo "log moved: $name"
+                  fi
+              done
+          fi
+          if ! rmdir -- "$staging" 2>/dev/null; then
+              echo "left: $staging"
+          fi
       fi
   loop: "{{ migrate_homes.results }}"
   loop_control:
@@ -47,6 +105,14 @@
   when: item.stat.exists
   register: migrate_moved
   changed_when: "'moved to' in migrate_moved.stdout"
+
+- name: "Old ~/logs content not moved to the logs (root only: check it, then delete it)"
+  debug:
+    msg: "{{ item.item.item.unix_username }}: {{ item.stdout_lines | select('match', '^left:') | first }}"
+  loop: "{{ migrate_moved.results }}"
+  loop_control:
+    label: "{{ item.item.item.unix_username }}"
+  when: (item.stdout_lines | default([]) | select('match', '^left:') | list | length) > 0
 
 # Active (and pending) users: new vhost (logs path) + logs mount; disabled users: logs mount only (their vhost
 # stays disabled)

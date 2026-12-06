@@ -84,14 +84,20 @@ cd /opt/autoweb/robot
 /opt/ansible/bin/ansible-playbook install.yml --tags migrate-user-logs
 ```
 
-For each account of the database, the old `~/logs` is renamed to `~/logs-old`, which the user keeps with the old logs. Then:
+For each account of the database, the old `~/logs` is moved out of the home, then its logs are moved to `/var/log/apache2/autoweb/<login>/`: the user sees the old logs and the new ones in `~/logs`. As the user could modify the old `~/logs`, only the logs written by Apache are moved: regular files owned by root, with a single link, named `access.log*` or `error.log*`. All the rest stays in `/var/log/apache2/autoweb-migration/<login>/`, which only root can read, and is listed at the end of the run: check it, then delete it. Then:
 - active accounts: their vhost is generated again with the new path, and `~/logs` is mounted;
 - disabled accounts: only `~/logs` is mounted, and their site stays disabled.
+
+When the jail (`chroot_path`) and `/var/log` are on different filesystems, the old logs are copied then deleted: the few lines Apache writes between the copy and the reload of the vhost are lost.
+
+Each account must be valid (domain `<login>.<domain_users>`...), or the run stops before changing anything. An account whose domain is corrected in the database keeps its old vhost: disable it before the run, as it writes to `~/logs`, which becomes read-only, and Apache would no longer start.
 
 **Check:**
 
 ```bash
 findmnt -l -o TARGET,SOURCE,OPTIONS | grep '/logs ' # one ro mount per account
+ls -l /var/log/apache2/autoweb/*/                  # old and new logs, root:adm 644
+ls -la /var/log/apache2/autoweb-migration/         # what was not moved: check it, then delete it
 systemctl status apache2                           # active (running)
 ```
 
