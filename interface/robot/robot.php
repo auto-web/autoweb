@@ -136,8 +136,6 @@ function create_admins($job) {
     $return_var = null;
     exec('/opt/ansible/bin/ansible-playbook -i /opt/autoweb/robot/inventory/localhost.yml /opt/autoweb/robot/create_user.yml', $output, $return_var);
 
-    echo $output;
-
     if ($return_var != 0) {
         $job->markAs('failed');
         return;
@@ -153,8 +151,6 @@ function create_admins($job) {
 
     file_write(json_encode($data), '/opt/autoweb/robot/data/args.json');
     exec('/opt/ansible/bin/ansible-playbook -i /opt/autoweb/robot/inventory/localhost.yml /opt/autoweb/robot/grant_admin.yml', $output, $return_var);
-
-    echo $output;
 
     if ($return_var != 0) {
         $job->markAs('failed');
@@ -573,4 +569,3 @@ function file_write($data, $file) {
     fwrite($handle, $data);
     fclose($handle);
 }
-
