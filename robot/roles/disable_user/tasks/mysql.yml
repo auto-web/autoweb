@@ -1,5 +1,5 @@
 - name: Revoke all privileges for user
-  ansible.mysql.mysql_user:
+  ansible.mariadb.mariadb_user:
     name: "{{ user.mysql_username }}"
     priv: "*.*:USAGE"
     state: present

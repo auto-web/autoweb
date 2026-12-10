@@ -5,7 +5,7 @@
 
 - name: "change mysql password"
   no_log: true
-  ansible.mysql.mysql_user:
+  ansible.mariadb.mariadb_user:
     name: "{{ user.mysql_username }}"
     password: "{{ user.mysql_password }}"
     host: localhost

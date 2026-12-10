@@ -57,7 +57,7 @@ jobs:
         working-directory: robot
     steps:
       # Same installation as the server (INSTALL.md): ansible >= 15 from pip in /opt/ansible,
-      # for the ansible.mysql collection (not in the ansible package of Debian trixie)
+      # for the ansible.mariadb collection (not in the ansible package of Debian trixie)
       - name: Install Ansible
         working-directory: /
         run: |

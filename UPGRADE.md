@@ -101,13 +101,13 @@ ls -la /var/log/apache2/autoweb-migration/         # what was not moved: check i
 systemctl status apache2                           # active (running)
 ```
 
-### Ansible 15 or later (`ansible.mysql` collection)
+### Ansible 15 or later (`ansible.mariadb` collection)
 
-The playbooks use the `ansible.mysql` modules, which replace the deprecated `community.mysql` ones. They are included in Ansible 15 or later. Before running `install.yml`:
+The playbooks use the `ansible.mariadb` modules (`mariadb_db`, `mariadb_user`, `mariadb_query`). They replace the `community.mysql` modules, which are deprecated, and the `ansible.mysql` modules, whose MariaDB support is deprecated. They are included in Ansible 15 or later. Before running `install.yml`:
 
 ```bash
 /opt/ansible/bin/pip install -U 'ansible>=15' PyMySQL
-/opt/ansible/bin/ansible-galaxy collection list ansible.mysql   # must list the collection
+/opt/ansible/bin/ansible-galaxy collection list ansible.mariadb   # must list the collection
 ```
 
 ### SSH/SFTP port of the users (`sftp_port`)
