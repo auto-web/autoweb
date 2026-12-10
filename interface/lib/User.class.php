@@ -117,7 +117,7 @@ class User {
 
     /**
      * Sets the generated values of a new account from its first name, last name and e-mail: login (not used in
-     * the database nor reserved, up to 6 tries), password, domain, PHP 8.2, not admin, status pending. Not saved.
+     * the database nor reserved, up to 6 tries), password, domain, PHP 8.4, not admin, status pending. Not saved.
      *
      * @return bool true
      * @throws Exception When the login is empty or not original after 6 tries, or the e-mail is already used
@@ -157,7 +157,7 @@ class User {
 
         $this->is_admin = false;
         $this->status = self::STATUS_PENDING;
-        $this->php_version = '8.2';
+        $this->php_version = '8.4';
 
         return true;
     }
