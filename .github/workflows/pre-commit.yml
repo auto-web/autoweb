@@ -186,12 +186,12 @@ jobs:
             INSERT INTO autoweb_users VALUES ('user2', 'u', 'u', 'user2', 'pw', 'user2', 'pw',
               'user2@example.com', 'user2.example.com', '8.2', '', 0, 0);"
 
-      # InitialSchema is recorded without changing anything (tables exist), PhpVersionVarchar and UsersStatus
-      # are applied
+      # InitialSchema is recorded without changing anything (tables exist), the next migrations are applied:
+      # one "migrated" line per file of db/migrations
       - name: Existing server - baseline recorded, php_version becomes a VARCHAR, is_active a status, data are kept
         run: |
           vendor/bin/phinx migrate -c phinx.php -e production | tee migrate.log
-          test "$(grep -c ' migrated ' migrate.log)" = 3
+          test "$(grep -c ' migrated ' migrate.log)" = "$(ls db/migrations/*.php | wc -l)"
           vendor/bin/phinx status -c phinx.php -e production
           test "$(mariadb -h mariadb -uautoweb -p"$AUTOWEB_DB_PASSWORD" autoweb -N -e "
             SELECT CONCAT(php_version, ' ', COLUMN_TYPE) FROM autoweb_users, information_schema.COLUMNS
