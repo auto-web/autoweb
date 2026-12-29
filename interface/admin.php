@@ -23,6 +23,8 @@ if (count($admin) == 1) {
     exit();
 }
 
+$current_admin_id = $_SESSION['admin']->id;
+
 require_once 'lib/Job.class.php';
 
 /**
@@ -95,7 +97,9 @@ if (isset($_POST['action'])) {
             //echo "user_id: " . $_POST['user_id'];
 
         } elseif ($action == 'deactivate') {
-            if (Job::addJob('deactivate', json_encode([['user_id' => $_POST['user_id']]]))) {
+            if ($_POST['user_id'] === $current_admin_id) {
+                $messages[] = ['type' => 'danger', 'message' => _('You cannot disable your own account.')];
+            } elseif (Job::addJob('deactivate', json_encode([['user_id' => $_POST['user_id']]]))) {
                 $messages[] = ['type' => 'success', 'message' => _('Disabling...')];
             } else {
                 $messages[] = ['type' => 'danger', 'message' => _('The operation failed.')];
@@ -132,6 +136,7 @@ echo $twig->render('admin/index.twig', [
     'server_stats' => $server_stats,
     'users' => $users,
     'messages' => $messages,
+    'current_user_id' => $current_admin_id,
     'is_admin' => $is_admin]
 );
 

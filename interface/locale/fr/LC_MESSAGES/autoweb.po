@@ -731,6 +731,9 @@ msgstr ""
 "<strong>main.js</strong> et se trouver à la racine du dossier <pre>nodejs/</"
 "pre>"
 
+msgid "You cannot disable your own account."
+msgstr "Vous ne pouvez pas désactiver votre propre compte."
+
 msgid ""
 "You or another user of the server already use the port on which you try to "
 "start your server. Check that the port is yours, and that none of your other "
