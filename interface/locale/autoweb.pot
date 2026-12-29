@@ -37,6 +37,9 @@ msgstr ""
 msgid "Rebuilding..."
 msgstr ""
 
+msgid "You cannot disable your own account."
+msgstr ""
+
 msgid "Disabling..."
 msgstr ""
 

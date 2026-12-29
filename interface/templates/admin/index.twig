@@ -137,7 +137,11 @@
             {% if user.status == 'active' %}
                 <td class="button-edit"><a href="user.php?user_id={{ user.id }}" class="btn btn-primary">{{ 'Edit'|trans }}</a></td>
                 <td class="button-fix"><form action="#" method="post"><input type="hidden" name="user_id" value="{{ user.id }}"><input type="hidden" name="action" value="repare"><input class="btn btn-primary" type="submit" value="{{ 'Repair'|trans }}"></form></td>
-                <td class="button-disable"><form action="#" method="post"><input type="hidden" name="user_id" value="{{ user.id }}"><input type="hidden" name="action" value="deactivate"><input class="btn btn-primary" type="submit" value="{{ 'Disable'|trans }}"></form></td>
+                <td class="button-disable">
+                    {% if user.id != current_user_id %}
+                        <form action="#" method="post"><input type="hidden" name="user_id" value="{{ user.id }}"><input type="hidden" name="action" value="deactivate"><input class="btn btn-primary" type="submit" value="{{ 'Disable'|trans }}"></form>
+                    {% endif %}
+                </td>
             {% elseif user.status == 'pending' %}
                 {# Not created on the system yet: new create_users job #}
                 <td class="button-edit"></td>
